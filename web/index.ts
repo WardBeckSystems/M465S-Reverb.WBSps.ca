@@ -8,7 +8,8 @@
  *
  * Why: the user asked for it (user, 2026-12-09: "a new rack of Processors").
  *
- * Used by: src/app.ts (ReverbView).
+ * Used by: the XTM src/views/reverb-view.ts (REVERB_FACES, REVERB_TAPES, taped: rack 1 of the REVERB view); ReverbView
+ * draws this rack alone.
  */
 
 import { InsertRack, type InsertFace } from '../../src/modules/insert-rack';
@@ -19,10 +20,18 @@ import { RMA404 } from './RMA404';
 import { SONIC } from '../../src/modules/fx-faces';
 import { editTape, maskingTape, tapeStore } from '../../src/modules/masking-tape';
 
-/** The masking tapes of the modules. The user can write, colour or draw on them. Why: user, 2026-12-10: "masking tape on each of these". */
-const tapes = tapeStore('xtm.reverb');
-/** Gives face `f` with its tapes: each html part with a key that starts with "tape" gets its own piece, by module id. Why: each module of the rack has masking tape. */
-const taped = (f: InsertFace): InsertFace => ({
+/**
+ * The masking tapes of the modules. The user can write, colour or draw on them. Why: user, 2026-12-10: "masking tape
+ * on each of these". Exported: the shell's REVERB view (XTM src/views/reverb-view.ts) puts other modules' faces in
+ * rack 2 with the same tapes.
+ */
+export const REVERB_TAPES = tapeStore('xtm.reverb');
+const tapes = REVERB_TAPES;
+/**
+ * Gives face `f` with its tapes: each html part with a key that starts with "tape" gets its own piece, by module id.
+ * Why: each module of the rack has masking tape. Exported for the faces the shell adds to the rack.
+ */
+export const taped = (f: InsertFace): InsertFace => ({
   ...f,
   html: (s) => {
     const h = f.html?.(s) ?? {};
