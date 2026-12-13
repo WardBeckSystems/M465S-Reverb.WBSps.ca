@@ -1,8 +1,14 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The REVERB rack (PROCESSORS; user, 2026-12-09: "a new rack of Processors"): reverbs and delays as inserts on the
- * router's inputs, their DSP in Ward-Beck-Plugin-Core/inserts (reverb.rs, delay.rs; the browser's WebAssembly and
- * the TAP's racks alike). One rack of ten: two RBX30 stereo springs, two REMT plates, two DLY-1K delays, two RMA-404 defective modules, two SONIC distortions.
+ * The REVERB rack (PROCESSORS): reverbs and delays as inserts on the inputs of the router.
+ *
+ * The DSP is in Ward-Beck-Plugin-Core/inserts (reverb.rs, delay.rs). The WebAssembly in the browser and the racks of
+ * the TAP use the same DSP. One rack of ten: two RBX30 stereo springs, two REMT plates, two DLY-1K delays, two
+ * RMA-404 defective modules and two SONIC distortions.
+ *
+ * Why: the user asked for it (user, 2026-12-09: "a new rack of Processors").
+ *
+ * Used by: src/app.ts (ReverbView).
  */
 
 import { InsertRack, type InsertFace } from '../../src/modules/insert-rack';
@@ -10,12 +16,12 @@ import { RBX30 } from './RBX30';
 import { REMT } from './REMT';
 import { dly1k } from './DLY1K';
 import { RMA404 } from './RMA404';
-import { SONIC } from '../../DIST.WBSps.ca/web/SONIC';
+import { SONIC } from '../../src/modules/fx-faces';
 import { editTape, maskingTape, tapeStore } from '../../src/modules/masking-tape';
 
-/** the modules' masking tapes (user, 2026-12-10: "masking tape on each of these"): written, coloured or drawn on */
+/** The masking tapes of the modules. The user can write, colour or draw on them. Why: user, 2026-12-10: "masking tape on each of these". */
 const tapes = tapeStore('xtm.reverb');
-/** a face with its tapes: every html part named tape… a piece, its own by module id */
+/** Gives face `f` with its tapes: each html part with a key that starts with "tape" gets its own piece, by module id. Why: each module of the rack has masking tape. */
 const taped = (f: InsertFace): InsertFace => ({
   ...f,
   html: (s) => {
@@ -25,18 +31,22 @@ const taped = (f: InsertFace): InsertFace => ({
   },
 });
 
+/** Gives the id of copy `n` of module `id` (RBX30, RBX30.2). Why: the rack holds two of each module. */
 const at = (id: string, n: number) => (n === 1 ? id : `${id}.${n}`);
+/** All the faces of the REVERB rack, in rack order. Why: the rack draws them in this order. */
 export const REVERB_FACES: InsertFace[] = ([
   ...[1, 2].map((n) => ({ ...RBX30, id: at('RBX30', n) })),
   ...[1, 2].map((n) => ({ ...REMT, id: at('REMT', n) })),
   dly1k('DLY-1K'), dly1k('DLY-1K.2'),
   { ...RMA404 }, { ...RMA404, id: 'RMA-404.2' },
-  // SONIC, the distortion (DIST.WBSps.ca; user, 2026-12-09)
+  // SONIC, the distortion (DIST.WBSps.ca, through the shell; user, 2026-12-09).
   { ...SONIC }, { ...SONIC, id: 'SONIC.2' },
 ] as InsertFace[]).map(taped);
 
+/** The REVERB view. Why: src/app.ts builds each footer view through one class with `build()`. */
 export class ReverbView {
   constructor(private el: HTMLElement) {}
+  /** Draws the rack and opens the tape editor on a click on a tape. Why: the tapes are not controls of InsertRack. */
   build(): this {
     new InsertRack(this.el, REVERB_FACES, 'FX').build();
     this.el.addEventListener('click', (e) => {

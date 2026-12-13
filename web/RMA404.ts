@@ -1,14 +1,21 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * RMA-404, the defective module (user, 2026-12-09: "a RMA-404 this is a defective module. This module generates
- * noises, buzzes, hums. it also generates flutter and cross talk each needs a switch"). A key per fault, its red
- * lamp on a wire beside it: NOISE, BUZZ, HUM, FLUTTER, CROSSTALK; 60 (the mains for BUZZ and HUM, out: 50 Hz); the
- * red IN key at the foot, the amber FAULT lamp lit while any is in.
+ * The face of the RMA-404, the defective module (user, 2026-12-09: "a RMA-404 this is a defective module. This module
+ * generates noises, buzzes, hums. it also generates flutter and cross talk each needs a switch").
+ *
+ * - One key for each fault, with its red lamp on a wire next to it: NOISE, BUZZ, HUM, FLUTTER, CROSSTALK.
+ * - 60: the mains frequency for BUZZ and HUM (out: 50 Hz).
+ * - The red IN key at the bottom.
+ * - The amber FAULT lamp is on while one or more faults are in.
+ *
+ * Why a separate file: each module face has its own file. Used by: index.ts.
  */
 
 import type { InsertFace, Panel, PanelItem } from '../../src/modules/insert-rack';
 
+/** The width of the panel, mm. */
 const W = 55.49;
+/** Makes the row of one fault: label, key, wire and lamp. Why: the five faults have the same layout. */
 const row = (key: string, label: string, y: number, what: string): PanelItem[] => [
   { kind: 'text', at: [W / 2, y + 8.5], s: label, size: 2.6 },
   { kind: 'wire', from: [17, y], to: [40, y] },
@@ -16,6 +23,7 @@ const row = (key: string, label: string, y: number, what: string): PanelItem[] =
   { kind: 'led', label, at: [40, y], colour: 'red', when: ['insert', key] },
 ];
 
+/** The RMA-404 panel. */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
@@ -27,11 +35,12 @@ const PANEL: Panel = {
     ...row('crosstalk', 'CROSSTALK', 64, 'each channel −30 dB of its neighbours, rising with frequency'),
     { kind: 'push', key: 'hz60', label: '60 Hz mains (out: 50 Hz)', at: [17, 42], d: 7, colour: 'black' },
     { kind: 'text', at: [17, 35], s: '60', size: 2.4 },
-    // IN beside its key, a little lower (user, 2026-12-10); a piece of masking tape at the foot
+    // IN is next to its key, a little lower (user, 2026-12-10). A piece of masking tape at the bottom.
     { kind: 'html', key: 'tape', at: [W / 2, 25], w: 44 },
     { kind: 'push', key: 'insert', label: 'IN', at: [40, 42], d: 9, colour: 'red' },
     { kind: 'text', at: [49, 38], s: 'IN', size: 2.4 },
   ],
 };
 
+/** The RMA-404 face. Why: index.ts puts two in the rack. */
 export const RMA404: InsertFace = { id: 'RMA-404', label: 'DEFECTS', groups: [], panel: PANEL };
