@@ -43,11 +43,7 @@ const PANEL: Panel = {
   items: [
     ...decay('decay_l', 'LEFT', 132, 'L', 'red', 'ret_l'),
     ...decay('decay_r', 'RIGHT', 48, 'R', 'green', 'ret_r'),
-    // The red lamp key in the middle: the reverb is in (push: out). IN is next to it, a little lower.
-    { kind: 'push', key: 'insert', label: 'IN (the lamp: lit, the reverb in)', at: [C, 116], d: 7, colour: 'red' },
-    { kind: 'text', at: [C + 8, 113], s: 'IN', size: 2.4 },
-    { kind: 'knob', key: 'mix', label: 'MIX', at: [C - 12, 27], d: 8, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [100, 'WET']] },
-    { kind: 'text', at: [C + 14, 27], s: 'MIX', size: 2.4 },
+    // no IN lamp key and no DRY / WET mix (user, 2026-12-14: "no in light, no dry wet mix")
   ],
 };
 
