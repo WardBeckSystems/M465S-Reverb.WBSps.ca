@@ -1,7 +1,7 @@
-# Reverb.WBSps.ca: the REVERB rack
+# Reverb.WBSps.ca: the REVERB bucket
 
-The REVERB rack of the Ward-Beck XTM. It holds reverbs, a delay, a defective module and a distortion, as inserts on
-the inputs of the router. One rack of ten.
+The REVERB bucket of the Ward-Beck XTM. It holds reverbs, a delay, a defective module and a distortion, as inserts on
+the inputs of the router. One bucket of ten.
 
 - The XTM shows it under **EFFECTS → REVERB** (the PROCESSORS drop-up of the footer).
 - The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs the DSP (`/api/racks`).
@@ -14,7 +14,7 @@ the inputs of the router. One rack of ten.
 | **RMA-404** ×2 | The defective module | A key and a lamp for each fault: NOISE (−50 dBFS pink), BUZZ (−46 dBFS), HUM (−40 dBFS, 2nd + 3rd harmonics), FLUTTER (0.6 Hz wow + 7 Hz), CROSSTALK (−30 dB, more at high frequencies); 60 / 50 Hz mains; IN; the FAULT lamp |
 | **SONIC** ×2 | Distortion ([DIST.WBSps.ca](https://github.com/WardBeckSystems/DIST.WBSps.ca)) | MAGIC, the HEAT lamp, tape, IN |
 
-The DSP is in Ward-Beck-Plugin-Core `inserts/src/reverb.rs` and `delay.rs`. The browser (WebAssembly) and the racks
+The DSP is in Ward-Beck-Plugin-Core `inserts/src/reverb.rs` and `delay.rs`. The browser (WebAssembly) and the buckets
 of the Audio Tap run the same Rust.
 
 ## Controls

@@ -1,4 +1,4 @@
-# Test: REVERB rack
+# Test: REVERB bucket
 
 The RBX30, REMT, DLY-1K, RMA-404 and SONIC modules as inserts on the inputs of the router.
 
