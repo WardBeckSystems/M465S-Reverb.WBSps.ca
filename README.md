@@ -127,7 +127,7 @@ Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Ta
 | RMA-404 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | RMA-404 | out | `wbs-rack-rma-404`, named `<source>.Defective` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/rbx30/mix` is `GetRacksRbx30Mix` and `SetRacksRbx30Mix`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/rbx30/mix` is `GetRacksRbx30Mix` and `SetRacksRbx30Mix`; by OSC, the address `/racks/rbx30/mix`.
 <!-- /made:io -->
 
 ## API
