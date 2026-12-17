@@ -1,6 +1,6 @@
 {
   "views": [
-    {"view": "reverb", "minModules": 10, "models": ["RBX30", "REMT", "DLY-1K", "RMA-404"]}
+    {"view": "reverb", "minModules": 10, "models": ["M465S", "M465P", "M423K", "M400F"]}
   ],
   "api": [
     {"path": "/api/racks", "keys": ["modules", "racks"]}

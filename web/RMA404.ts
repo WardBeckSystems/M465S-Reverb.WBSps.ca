@@ -1,7 +1,9 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The face of the RMA-404, the defective module (user, 2026-12-09: "a RMA-404 this is a defective module. This module
+ * The face of the M400F, the defective module (user, 2026-12-09: "a RMA-404 this is a defective module. This module
  * generates noises, buzzes, hums. it also generates flutter and cross talk each needs a switch").
+ *
+ * The id stays RMA-404 (the insert, its flows, its settings). Only the number on the face is M400F.
  *
  * - One key for each fault, with its red lamp on a wire next to it: NOISE, BUZZ, HUM, FLUTTER, CROSSTALK.
  * - 60: the mains frequency for BUZZ and HUM (out: 50 Hz).
@@ -23,7 +25,7 @@ const row = (key: string, label: string, y: number, what: string): PanelItem[] =
   { kind: 'led', label, at: [40, y], colour: 'red', when: ['insert', key] },
 ];
 
-/** The RMA-404 panel. */
+/** The M400F panel. */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
@@ -42,5 +44,5 @@ const PANEL: Panel = {
   ],
 };
 
-/** The RMA-404 face. Why: index.ts puts two in the rack. */
-export const RMA404: InsertFace = { id: 'RMA-404', label: 'DEFECTS', groups: [], panel: PANEL };
+/** The M400F face. Why: index.ts puts two in the rack. */
+export const RMA404: InsertFace = { id: 'RMA-404', model: 'M400F', label: 'DEFECTS', groups: [], panel: PANEL };

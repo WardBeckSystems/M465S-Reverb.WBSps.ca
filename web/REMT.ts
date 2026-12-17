@@ -1,7 +1,9 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The face of the REMT, the remote of the plate reverb (user, 2026-12-09: "REMT that is a plate reverb that has a long
+ * The face of the M465P, the remote of the plate reverb (user, 2026-12-09: "REMT that is a plate reverb that has a long
  * and short button").
+ *
+ * The id stays REMT (the insert, its flows, its settings). Only the number on the face is M465P.
  *
  * - A vertical VU shows the damping: the position of the damper. The needle moves while the damper moves.
  * - LONG (4.5 s) and SHORT (1.8 s). Only one is in at a time. Each has its lamp.
@@ -16,7 +18,7 @@ import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 /** The width of the panel and its centre line, mm. */
 const W = 55.49, C = W / 2;
 
-/** The REMT panel. */
+/** The M465P panel. */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
@@ -40,5 +42,5 @@ const PANEL: Panel = {
   ],
 };
 
-/** The REMT face. Why: index.ts puts two in the rack. */
-export const REMT: InsertFace = { id: 'REMT', label: 'PLATE', groups: [], panel: PANEL };
+/** The M465P face. Why: index.ts puts two in the rack. */
+export const REMT: InsertFace = { id: 'REMT', model: 'M465P', label: 'PLATE', groups: [], panel: PANEL };

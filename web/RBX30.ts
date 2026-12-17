@@ -1,12 +1,13 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The face of the RBX30, the remote of the stereo spring reverb (user, 2026-12-09: "RBX30 this is a stereo remote
+ * The face of the M465S, the remote of the stereo spring reverb (user, 2026-12-09: "RBX30 this is a stereo remote
  * control for a LEFT and right", "a red glowing light in the middle", "elma knobs").
+ *
+ * The id stays RBX30 (the insert, its flows, its settings). Only the number on the face is M465S.
  *
  * It is the remote box, turned on its end as a module:
  * - DECAY TIME LEFT at the top and RIGHT below (2 … 4.5 s, with the legends of the box: 2 · 2,5 · 3 · 3,5 · 4 · 4,5).
- * - The red lamp between them. On: the reverb is in. Push it to take the reverb out.
- * - MIX at the bottom: the level of the return against the dry signal.
+ * - A square meter above each knob: the return of that side.
  *
  * Why a separate file: each module face has its own file. Used by: index.ts.
  */
@@ -37,7 +38,7 @@ const decay = (key: string, label: string, y: number, side: string, cap: Cap, me
   { kind: 'text', at: [C + 20, y - 15], s: side, size: 3.4 },
 ];
 
-/** The RBX30 panel. */
+/** The M465S panel. */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
@@ -47,5 +48,5 @@ const PANEL: Panel = {
   ],
 };
 
-/** The RBX30 face. Why: index.ts puts two in the rack. */
-export const RBX30: InsertFace = { id: 'RBX30', label: 'SPRING', groups: [], panel: PANEL };
+/** The M465S face. Why: index.ts puts two in the rack. */
+export const RBX30: InsertFace = { id: 'RBX30', model: 'M465S', label: 'SPRING', groups: [], panel: PANEL };

@@ -1,0 +1,83 @@
+{
+  "modules": [
+    {
+      "model": "M465S",
+      "name": "Stereo Spring Reverb",
+      "does": "SPRING REVERB, LEFT AND RIGHT DECAY",
+      "view": "reverb",
+      "archive": null,
+      "from": "M465",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "RBX30.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "TURN the red L knob: decay in sec.",
+        "TURN the green R knob: decay in sec.",
+        "WATCH the two meters show the reverb.",
+        "LISTEN: the sound has a longer tail."
+      ]
+    },
+    {
+      "model": "M465P",
+      "name": "Plate Reverb",
+      "does": "PLATE REVERB, LONG OR SHORT",
+      "view": "reverb",
+      "archive": null,
+      "from": "M465",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "REMT.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "WATCH IN: the red key must be in.",
+        "PUSH LONG or SHORT to set the tail.",
+        "WATCH the DAMPING needle move.",
+        "TURN MIX towards WET for more reverb.",
+        "LISTEN: the tail gets louder."
+      ]
+    },
+    {
+      "model": "M423K",
+      "name": "Delay",
+      "does": "DELAY OF 1 TO 1000 MS",
+      "view": "reverb",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "DLY-1K.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "WATCH IN: the red key must be in.",
+        "PUSH ▲ or ▼ to set each digit.",
+        "TURN the knob for a fast change.",
+        "PUSH TAP two times, in tempo.",
+        "LISTEN: the sound comes later."
+      ]
+    },
+    {
+      "model": "M400F",
+      "name": "Defective Module",
+      "does": "NOISE, BUZZ, HUM, FLUTTER AND CROSSTALK",
+      "view": "reverb",
+      "archive": null,
+      "from": "M400",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "RMA-404.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "WATCH IN: the red key must be in.",
+        "PUSH NOISE, BUZZ, HUM, FLUTTER or CROSSTALK.",
+        "PUSH 60 out for 50 Hz mains.",
+        "WATCH the amber lamp: a fault is in.",
+        "LISTEN: you hear the fault."
+      ]
+    }
+  ]
+}

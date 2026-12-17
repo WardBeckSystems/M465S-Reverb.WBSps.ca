@@ -3,8 +3,8 @@
  * The REVERB rack (PROCESSORS): reverbs and delays as inserts on the inputs of the router.
  *
  * The DSP is in Ward-Beck-Plugin-Core/inserts (reverb.rs, delay.rs). The WebAssembly in the browser and the racks of
- * the TAP use the same DSP. One rack of ten: two RBX30 stereo springs, two REMT plates, two DLY-1K delays, two
- * RMA-404 defective modules and two SONIC distortions.
+ * the TAP use the same DSP. One rack of ten: two M465S stereo springs, two M465P plates, two M423K delays, two
+ * M400F defective modules and two M459S SONIC distortions. Their ids stay RBX30, REMT, DLY-1K, RMA-404 and SONIC.
  *
  * Why: the user asked for it (user, 2026-12-09: "a new rack of Processors").
  *

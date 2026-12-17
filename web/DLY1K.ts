@@ -1,8 +1,10 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The face of the DLY-1K, a delay of 1 … 1000 ms (user, 2026-12-09: "I would like a DLY-1k this is a delay this is
+ * The face of the M423K, a delay of 1 … 1000 ms (user, 2026-12-09: "I would like a DLY-1k this is a delay this is
  * dialable from 1-1000 miliseconds", "it should have dot matrix for each digit", "and a tap feature", "I want two of
  * those on the rack").
+ *
+ * The id stays DLY-1K (the insert, its flows, its settings). Only the number on the face is M423K.
  *
  * - Four red dot-matrix digits. Each has its ▲ / ▼ keys (1000, 100, 10, 1).
  * - The TIME knob sweeps the delay.
@@ -21,7 +23,7 @@ import { dotName } from '../../src/views/xtm/lib/dot-name';
 /** The width of the panel and its centre line, mm. */
 const W = 55.49, C = W / 2;
 
-/** The DLY-1K panel: digits, distance, rings, TIME, TAP, tape and IN. */
+/** The M423K panel: digits, distance, rings, TIME, TAP, tape and IN. */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
@@ -61,10 +63,10 @@ function rings(): string {
 const step = (id: string, by: number, sign: string) =>
   `<button type="button" class="dly-step" data-ir-mod="${id}" data-ir-key="ms" data-ir-kind="step" data-ir-step="${by}" data-ir-min="1" data-ir-max="1000" title="${sign}${Math.abs(by)} ms" aria-label="${sign}${Math.abs(by)} ms">${by > 0 ? '▲' : '▼'}</button>`;
 
-/** Makes a DLY-1K face with id `id`. Why: index.ts puts two in the rack. */
+/** Makes an M423K face with id `id`. Why: index.ts puts two in the rack. */
 export function dly1k(id: string): InsertFace {
   return {
-    id, label: 'DELAY', groups: [], panel: PANEL,
+    id, model: 'M423K', label: 'DELAY', groups: [], panel: PANEL,
     html: (s: Record<string, Setting>) => {
       const ms = String(Math.round(+(s.ms ?? 100))).padStart(4, '0');
       return {
