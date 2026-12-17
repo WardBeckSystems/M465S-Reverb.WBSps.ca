@@ -1,4 +1,4 @@
-# Reverb.WBSps.ca: the REVERB bucket
+# M465S-Reverb.WBSps.ca: the REVERB bucket
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
@@ -21,7 +21,7 @@ the inputs of the router. One bucket of ten.
 | **M465P** ×2 | Plate reverb | A vertical VU (the damping), LONG (4.5 s) and SHORT (1.8 s) keys with their lamps, the red lamp key (on: in), tape, MIX |
 | **M423K** ×2 | Delay, 1 … 1000 ms | Four red dot-matrix digits, each with ▲ / ▼; the delay in m and ft; the TIME knob with ms, m and ft rings; TAP (push two times: the time between is the delay); tape; IN |
 | **M400F** ×2 | The defective module | A key and a lamp for each fault: NOISE (−50 dBFS pink), BUZZ (−46 dBFS), HUM (−40 dBFS, 2nd + 3rd harmonics), FLUTTER (0.6 Hz wow + 7 Hz), CROSSTALK (−30 dB, more at high frequencies); 60 / 50 Hz mains; IN; the FAULT lamp |
-| **M459S** SONIC ×2 | Distortion ([DIST.WBSps.ca](https://github.com/WardBeckSystems/DIST.WBSps.ca)) | MAGIC, the HEAT lamp, tape, IN |
+| **M459S** SONIC ×2 | Distortion ([DIST.WBSps.ca](https://github.com/WardBeckSystems/M459S-SONIC.WBSps.ca)) | MAGIC, the HEAT lamp, tape, IN |
 
 These are new modules, not copies of older ones. The numbers on the faces are new. The inserts, their flows and their
 settings keep their first ids:
