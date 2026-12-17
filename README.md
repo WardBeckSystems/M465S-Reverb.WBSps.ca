@@ -80,7 +80,7 @@ Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Ta
 4. PUSH LONG or SHORT to set the tail.
 5. WATCH the DAMPING needle move.
 6. TURN MIX towards WET for more reverb.
-7. LISTEN at an M470W: PICK the .Equalized flow.
+7. LISTEN at an M470W: PICK the .Reverbed flow.
 
 **M423K Delay**
 
@@ -90,7 +90,7 @@ Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Ta
 4. PUSH ▲ or ▼ to set each digit.
 5. TURN the knob for a fast change.
 6. PUSH TAP two times, in tempo.
-7. LISTEN at an M470W: PICK the .Equalized flow.
+7. LISTEN at an M470W: PICK the .Delayed flow.
 
 **M400F Defective Module**
 
@@ -117,13 +117,13 @@ Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Ta
 | Module |  | Flow | Channels | Rate |
 |---|---|---|---|---|
 | RBX30 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
-| RBX30 | out | `wbs-rack-rbx30`, named `<source>.Equalized` | as the input | as the input |
+| RBX30 | out | `wbs-rack-rbx30`, named `<source>.Reverbed` | as the input | as the input |
 | REMT | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
-| REMT | out | `wbs-rack-remt`, named `<source>.Equalized` | as the input | as the input |
+| REMT | out | `wbs-rack-remt`, named `<source>.Reverbed` | as the input | as the input |
 | DLY-1K | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
-| DLY-1K | out | `wbs-rack-dly-1k`, named `<source>.Equalized` | as the input | as the input |
+| DLY-1K | out | `wbs-rack-dly-1k`, named `<source>.Delayed` | as the input | as the input |
 | RMA-404 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
-| RMA-404 | out | `wbs-rack-rma-404`, named `<source>.Equalized` | as the input | as the input |
+| RMA-404 | out | `wbs-rack-rma-404`, named `<source>.Defective` | as the input | as the input |
 
 Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/rbx30/mix` is `GetRacksRbx30Mix` and `SetRacksRbx30Mix`.
 <!-- /made:io -->
