@@ -11,7 +11,8 @@
       "engine": { "plugin": "racks", "device": "RBX30.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "TURN the red L knob: decay in sec.",
         "TURN the green R knob: decay in sec.",
@@ -29,13 +30,13 @@
       "engine": { "plugin": "racks", "device": "REMT.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
-        "WATCH IN: the red key must be in.",
+        "PUSH IN until it lights.",
         "PUSH LONG or SHORT to set the tail.",
-        "WATCH the DAMPING needle move.",
         "TURN MIX towards WET for more reverb.",
-        "LISTEN at an M470W: PICK the .Reverbed flow."
+        "LISTEN to the .Reverbed flow at an M470W."
       ]
     },
     {
@@ -49,13 +50,13 @@
       "engine": { "plugin": "racks", "device": "DLY-1K.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
-        "WATCH IN: the red key must be in.",
+        "PUSH IN until it lights.",
         "PUSH ▲ or ▼ to set each digit.",
-        "TURN the knob for a fast change.",
         "PUSH TAP two times, in tempo.",
-        "LISTEN at an M470W: PICK the .Delayed flow."
+        "LISTEN to the .Delayed flow at an M470W."
       ]
     },
     {
@@ -69,9 +70,10 @@
       "engine": { "plugin": "racks", "device": "RMA-404.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
-        "WATCH IN: the red key must be in.",
+        "PUSH IN until it lights.",
         "PUSH NOISE, BUZZ, HUM, FLUTTER or CROSSTALK.",
         "PUSH 60 out for 50 Hz mains.",
         "WATCH the amber lamp: a fault is in."
