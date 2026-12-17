@@ -66,42 +66,40 @@ Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Ta
 
 **M465S Stereo Spring Reverb**
 
-1. PUSH the bottom screw to open RECEIVER.
-2. PICK the source at RECEIVER.
+1. PUSH the bottom screw. PICK the source.
+2. PUSH the screw again to close it.
 3. TURN the red L knob: decay in sec.
 4. TURN the green R knob: decay in sec.
 5. WATCH the two meters show the reverb.
-6. LISTEN: the sound has a longer tail.
 
 **M465P Plate Reverb**
 
-1. PUSH the bottom screw to open RECEIVER.
-2. PICK the source at RECEIVER.
+1. PUSH the bottom screw. PICK the source.
+2. PUSH the screw again to close it.
 3. WATCH IN: the red key must be in.
 4. PUSH LONG or SHORT to set the tail.
 5. WATCH the DAMPING needle move.
 6. TURN MIX towards WET for more reverb.
-7. LISTEN: the tail gets louder.
+7. LISTEN at an M470W: PICK the .Equalized flow.
 
 **M423K Delay**
 
-1. PUSH the bottom screw to open RECEIVER.
-2. PICK the source at RECEIVER.
+1. PUSH the bottom screw. PICK the source.
+2. PUSH the screw again to close it.
 3. WATCH IN: the red key must be in.
 4. PUSH ▲ or ▼ to set each digit.
 5. TURN the knob for a fast change.
 6. PUSH TAP two times, in tempo.
-7. LISTEN: the sound comes later.
+7. LISTEN at an M470W: PICK the .Equalized flow.
 
 **M400F Defective Module**
 
-1. PUSH the bottom screw to open RECEIVER.
-2. PICK the source at RECEIVER.
+1. PUSH the bottom screw. PICK the source.
+2. PUSH the screw again to close it.
 3. WATCH IN: the red key must be in.
 4. PUSH NOISE, BUZZ, HUM, FLUTTER or CROSSTALK.
 5. PUSH 60 out for 50 Hz mains.
 6. WATCH the amber lamp: a fault is in.
-7. LISTEN: you hear the fault.
 <!-- /made:use -->
 
 ## Controls
