@@ -57,6 +57,23 @@
       ]
     },
     {
+      "model": "M465T",
+      "name": "Stereo Plate Reverb",
+      "does": "STEREO PLATE: A PLATE A SIDE, ITS HANDWHEEL THE ONLY CONTROL",
+      "view": "reverb",
+      "archive": null,
+      "from": "M465",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "M465T.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
+        "TURN the handwheel: 4 s to 1 s.",
+        "WATCH the time under the pointer."
+      ]
+    },
+    {
       "model": "M423K",
       "name": "Delay",
       "does": "DELAY OF 1 TO 1000 MS",
