@@ -7,9 +7,14 @@
  *
  * - The handwheel: drag it round. Clockwise takes baffle out of the plate: 4 s → 1 s in one turn, a stop at each end.
  * - The pointer under the wheel reads the reverberation time on the scale (4, 3, 2, 1 sec, from the left).
- * - No keys: the plate is always in, MIX 30 % (the DSP's defaults). Masking tape on the particle board.
+ * - The wheel is heavy (user, 2026-12-17: "these had physics and bounce and mechanics"): flung, it coasts on and
+ *   slows; it bounces back off each stop; the pointer hangs on a spring linkage, so it lags the wheel and settles.
+ * - Each plate its own scratches (user: "each and every one deserves unique scratches"), seeded by its module id.
+ * - No keys: the plate is always in, MIX 30 % (the DSP's defaults). Masking tape on the particle board, five lines
+ *   big (user: "the masking tape should be 5 lines big").
+ * - M465T (user: "the last 2 are stereo plates"): the same face over a plate a side (Reverb::stereo_plate).
  *
- * The DSP: Ward-Beck-Plugin-Core inserts/src/reverb.rs (Reverb::mono_plate, its setting `rt`, 1 … 4 s).
+ * The DSP: Ward-Beck-Plugin-Core inserts/src/reverb.rs (Reverb::mono_plate / stereo_plate, the setting `rt`, 1 … 4 s).
  *
  * Why a separate file: each module face has its own file. Used by: index.ts (the face, wheelDrag).
  */
@@ -61,14 +66,47 @@ function scaleSvg(): string {
   }).join('') + (() => { const [x, y] = at(pointerDeg(1) - 11, 210); return `<text class="pm-sec" x="${x}" y="${+y + 9}">sec</text>`; })();
 }
 
+/** A small random number source, the same for the same seed. Why: a plate's scratches stay its own after a redraw. */
+function rng(seed: string): () => number {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
+}
+
+/** The scratches of plate `id`: long faint drags, short bright nicks, a curl or two, a couple of dings (all its own). */
+function scratchesSvg(id: string): string {
+  const r = rng(`scratch:${id}`), x = () => 34 + r() * (VW - 68), y = () => 34 + r() * (VH - 68);
+  const out: string[] = [];
+  const n = 5 + Math.floor(r() * 7);
+  for (let i = 0; i < n; i++) {
+    const x1 = x(), y1 = y(), a = r() * Math.PI * 2, len = 18 + r() * (r() < 0.3 ? 140 : 60);
+    let x2 = x1 + Math.cos(a) * len, y2 = y1 + Math.sin(a) * len;
+    x2 = Math.max(30, Math.min(VW - 30, x2)); y2 = Math.max(30, Math.min(VH - 30, y2));
+    const light = r() < 0.45, w = (0.4 + r() * 1.1).toFixed(2), op = (0.18 + r() * 0.35).toFixed(2);
+    const col = light ? '#eef0e8' : '#4d4c44';
+    if (r() < 0.25) {
+      const cx = (x1 + x2) / 2 + (r() - 0.5) * 40, cy = (y1 + y2) / 2 + (r() - 0.5) * 40;
+      out.push(`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" opacity="${op}" fill="none"/>`);
+    } else out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" opacity="${op}"/>`);
+    // a nick of brighter metal beside some of them
+    if (r() < 0.35) out.push(`<line x1="${(x1 + 3).toFixed(1)}" y1="${(y1 + 2).toFixed(1)}" x2="${(x1 + 3 + Math.cos(a) * len * 0.3).toFixed(1)}" y2="${(y1 + 2 + Math.sin(a) * len * 0.3).toFixed(1)}" stroke="#fbfcf6" stroke-width="0.5" opacity="0.4"/>`);
+  }
+  const dings = Math.floor(r() * 4);
+  for (let i = 0; i < dings; i++) out.push(`<circle cx="${x().toFixed(1)}" cy="${y().toFixed(1)}" r="${(0.8 + r() * 1.8).toFixed(2)}" fill="#3e3d36" opacity="${(0.25 + r() * 0.3).toFixed(2)}"/>`);
+  return `<g class="pm-scratch" stroke-linecap="round" pointer-events="none">${out.join('')}</g>`;
+}
+
 /** The plate's art: particle board, the steel plate and its words, the scale, the pointer, the open handwheel. */
 export function plateSvg(id: string, rt: number): string {
   const k = id.replace(/\W/g, '_'); // each copy its own gradients
+  // each plate's screws left at their own angle, its particle board cut from its own part of the sheet
+  const sr = rng(`screws:${id}`), sa = () => Math.round(sr() * 180);
+  const chips = `translate(${Math.round(sr() * 60)} ${Math.round(sr() * 60)})`;
   const screw = (x: number, y: number, r: number, a: number) =>
     `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#pmScrew${k})"/><line x1="${x - r * 0.75}" y1="${y}" x2="${x + r * 0.75}" y2="${y}" stroke="#121211" stroke-width="1.5" transform="rotate(${a} ${x} ${y})"/>`;
   return `<svg class="pm-art" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Reverberation time ${rt.toFixed(1)} seconds: drag the handwheel round">
   <defs>
-    <pattern id="pmChips${k}" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#a87948"/>
+    <pattern id="pmChips${k}" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="${chips}"><rect width="60" height="60" fill="#a87948"/>
       <rect x="3" y="5" width="7" height="3" rx="1" fill="#8b5e32" transform="rotate(18 6 6)"/><rect x="18" y="2" width="6" height="2.5" rx="1" fill="#c19462" transform="rotate(-25 21 3)"/>
       <rect x="32" y="9" width="8" height="3" rx="1" fill="#7c5128" transform="rotate(35 36 10)"/><rect x="47" y="4" width="6" height="3" rx="1" fill="#ba8b58" transform="rotate(-12 50 5)"/>
       <rect x="8" y="19" width="5" height="3" rx="1" fill="#c49a68" transform="rotate(42 10 20)"/><rect x="22" y="24" width="9" height="3" rx="1" fill="#875a2f" transform="rotate(-8 26 25)"/>
@@ -91,8 +129,8 @@ export function plateSvg(id: string, rt: number): string {
   <rect x="1.5" y="1.5" width="${VW - 3}" height="${VH - 3}" fill="none" stroke="#5a3918" stroke-width="3" opacity="0.65"/>
   <rect x="22" y="22" width="${VW - 44}" height="${VH - 44}" rx="4" fill="url(#pmPlate${k})" stroke="#444845" stroke-width="2"/>
   <rect x="25" y="25" width="${VW - 50}" height="${VH - 50}" rx="2" fill="none" stroke="#e0e3db" stroke-width="1" opacity="0.4"/>
-  <g stroke="#5a584f" stroke-width="0.9" opacity="0.35"><line x1="60" y1="300" x2="88" y2="375"/><line x1="70" y1="470" x2="120" y2="505"/><line x1="320" y1="480" x2="365" y2="535"/></g>
-  ${screw(40, 40, 6.5, 30)}${screw(VW - 40, 40, 6.5, -30)}${screw(40, VH - 40, 6.5, 20)}${screw(VW - 40, VH - 40, 6.5, 30)}
+  ${scratchesSvg(id)}
+  ${screw(40, 40, 6.5, sa())}${screw(VW - 40, 40, 6.5, sa())}${screw(40, VH - 40, 6.5, sa())}${screw(VW - 40, VH - 40, 6.5, sa())}
   <g class="pm-words"><text x="${VW / 2}" y="${VH - 112}">Reverberation time</text><text class="pm-small" x="${VW / 2}" y="${VH - 80}">f = 500 cps</text></g>
   <g class="pm-scale" transform="translate(${PX} ${PY})">${scaleSvg()}</g>
   <g transform="translate(${PX} ${PY})" filter="url(#pmPtrSh${k})"><g class="pm-pointer" transform="rotate(${pointerDeg(rt).toFixed(2)})">
@@ -113,16 +151,77 @@ export function plateSvg(id: string, rt: number): string {
 </svg>`;
 }
 
-/** Moves a drawn wheel and its pointer to a time, at once (the rack draws it again from the setting later). */
-function show(svg: SVGSVGElement, rt: number): void {
-  svg.querySelector('.pm-rotor')?.setAttribute('transform', `rotate(${wheelDeg(rt).toFixed(2)})`);
-  svg.querySelector('.pm-pointer')?.setAttribute('transform', `rotate(${pointerDeg(rt).toFixed(2)})`);
+/** The wheel's angle for a time, and back. */
+const rtOfDeg = (deg: number) => Math.round((RT_MAX - (deg / 360) * (RT_MAX - RT_MIN)) * 100) / 100;
+
+/**
+ * The mechanics of one wheel: its angle and speed (°, °/s), and the pointer on its spring linkage (angle, speed).
+ * Why: a handwheel is heavy; it coasts, it bounces off its stops, and the pointer's linkage gives a little.
+ */
+interface Mech { deg: number; v: number; ptr: number; pv: number; held: boolean; raf: number; sent: number; last: number }
+const mechs = new Map<string, Mech>();
+/** Friction of the coasting wheel (1/s), the bounce kept off a stop, the linkage's spring and damping. */
+const FRICTION = 2.6, BOUNCE = 0.38, SPRING = 170, DAMP = 13;
+
+/** The plate's drawn art for wheel `id` now (the rack may have drawn it again). */
+const svgOf = (id: string) => document.querySelector<SVGGElement>(`[data-pm-wheel="${CSS.escape(id)}"]`)?.ownerSVGElement ?? null;
+
+function mechOf(id: string): Mech {
+  let m = mechs.get(id);
+  if (!m) {
+    const d = wheelDeg(rtOf(id, {}));
+    m = { deg: d, v: 0, ptr: pointerDeg(rtOfDeg(d)), pv: 0, held: false, raf: 0, sent: 0, last: 0 };
+    mechs.set(id, m);
+  }
+  return m;
+}
+
+/** Draws wheel `id` and its pointer where the mechanics have them. */
+function draw(id: string, m: Mech): void {
+  const svg = svgOf(id);
+  if (!svg) return;
+  const rt = rtOfDeg(m.deg);
+  svg.querySelector('.pm-rotor')?.setAttribute('transform', `rotate(${m.deg.toFixed(2)})`);
+  svg.querySelector('.pm-pointer')?.setAttribute('transform', `rotate(${m.ptr.toFixed(2)})`);
   svg.setAttribute('aria-label', `Reverberation time ${rt.toFixed(1)} seconds: drag the handwheel round`);
+}
+
+/** Sends the wheel's time to the TAP: at most every 60 ms, or `now`. */
+function send(id: string, m: Mech, now: boolean): void {
+  const rt = rtOfDeg(m.deg), t = performance.now();
+  here.set(id, rt);
+  if (now || t - m.sent > 60) { m.sent = t; racks.set(id, { rt }); }
+}
+
+/** One step of the mechanics: the coasting wheel (not while held), its stops, the pointer's spring. */
+function run(id: string): void {
+  const m = mechOf(id);
+  if (m.raf) return;
+  m.last = performance.now();
+  const step = (t: number) => {
+    const dt = Math.min(0.05, (t - m.last) / 1000);
+    m.last = t;
+    if (!m.held && m.v) {
+      m.deg += m.v * dt;
+      m.v *= Math.exp(-FRICTION * dt);
+      if (m.deg < 0 || m.deg > 360) { m.deg = m.deg < 0 ? -m.deg * BOUNCE : 360 - (m.deg - 360) * BOUNCE; m.v = -m.v * BOUNCE; }
+      if (Math.abs(m.v) < 6) m.v = 0;
+      send(id, m, !m.v);
+    }
+    // the pointer: a spring toward where the wheel puts it
+    const want = pointerDeg(rtOfDeg(m.deg));
+    m.pv += (SPRING * (want - m.ptr) - DAMP * m.pv) * dt;
+    m.ptr += m.pv * dt;
+    draw(id, m);
+    if (m.held || m.v || Math.abs(want - m.ptr) > 0.02 || Math.abs(m.pv) > 0.05) m.raf = requestAnimationFrame(step);
+    else { m.ptr = want; m.pv = 0; draw(id, m); m.raf = 0; }
+  };
+  m.raf = requestAnimationFrame(step);
 }
 
 /**
  * Turns the wheel under a pointer that went down on it: the wheel follows the pointer's angle round the pivot, one
- * turn from stop to stop, and the time goes to the TAP as it turns (at most every 60 ms) and when it is let go.
+ * turn from stop to stop; let go moving, it coasts on and bounces off a stop. The time goes to the TAP as it turns.
  * Returns false when the pointer is not on a wheel. Why: the rack's knobs drag up / down; a handwheel goes round.
  */
 export function wheelDrag(e: PointerEvent): boolean {
@@ -133,31 +232,40 @@ export function wheelDrag(e: PointerEvent): boolean {
   e.stopPropagation();
   const id = g.dataset.pmWheel!;
   const angle = (ev: PointerEvent) => {
-    const m = svg.getScreenCTM();
-    if (!m) return 0;
-    const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+    const k = svg.getScreenCTM();
+    if (!k) return 0;
+    const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(k.inverse());
     return (Math.atan2(p.y - PY, p.x - PX) * 180) / Math.PI;
   };
-  let deg = wheelDeg(rtOf(id, {}));
-  let last = angle(e);
-  let sent = 0;
-  const send = (now: boolean) => {
-    const rt = Math.round((RT_MAX - (deg / 360) * (RT_MAX - RT_MIN)) * 100) / 100;
-    here.set(id, rt);
-    show(svg, rt);
-    const t = performance.now();
-    if (now || t - sent > 60) { sent = t; racks.set(id, { rt }); }
-  };
+  const m = mechOf(id);
+  if (!m.raf && !m.v) m.deg = wheelDeg(rtOf(id, {}));
+  m.held = true;
+  m.v = 0; // a hand on the wheel stops it
+  let last = angle(e), at = performance.now(), v = 0;
+  run(id);
   const move = (ev: PointerEvent) => {
-    const a = angle(ev);
+    const a = angle(ev), t = performance.now();
     let d = a - last;
     if (d > 180) d -= 360;
     if (d < -180) d += 360;
     last = a;
-    deg = Math.max(0, Math.min(360, deg + d)); // the stops
-    send(false);
+    const dt = Math.max(1, t - at) / 1000;
+    at = t;
+    v = 0.6 * v + 0.4 * (d / dt); // the hand's speed, smoothed
+    const was = m.deg;
+    m.deg = Math.max(0, Math.min(360, m.deg + d)); // the stops
+    // run into a stop: the linkage takes the knock
+    if ((m.deg === 0 || m.deg === 360) && was !== m.deg) m.pv += (m.deg === 0 ? -1 : 1) * Math.min(160, Math.abs(v) * 0.4) * Math.sign(AT_1 - AT_4);
+    send(id, m, false);
   };
-  const up = () => { g.removeEventListener('pointermove', move); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); send(true); };
+  const up = () => {
+    g.removeEventListener('pointermove', move); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up);
+    m.held = false;
+    // let go moving: it coasts (a hand that stopped before letting go leaves it still)
+    m.v = performance.now() - at < 80 && Math.abs(v) > 40 ? Math.max(-1440, Math.min(1440, v)) : 0;
+    send(id, m, !m.v);
+    run(id);
+  };
   try { g.setPointerCapture(e.pointerId); } catch { /* a pointer that is already gone */ }
   g.addEventListener('pointermove', move);
   g.addEventListener('pointerup', up);
@@ -170,7 +278,7 @@ const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
     { kind: 'html', key: 'plate', at: [C, 118], w: W - 6 },
-    { kind: 'html', key: 'tape', at: [C, 30], w: 60 },
+    { kind: 'html', key: 'tape', at: [C, 31], w: W - 16 },
   ],
 };
 
@@ -181,3 +289,7 @@ export const M465M: InsertFace = {
 };
 /** Copy `id` of the M465M, its art keyed to it; `first`: it starts a rack. */
 export const m465m = (id: string, first = false): InsertFace => ({ ...M465M, id, rackBreak: first || undefined, html: (s) => ({ plate: plateSvg(id, rtOf(id, s)) }) });
+/** The M465T, the stereo plate: the same face over a plate a side. */
+export const M465T: InsertFace = { ...M465M, id: 'M465T', model: 'M465T', label: 'STEREO PLATE', html: (s) => ({ plate: plateSvg('M465T', rtOf('M465T', s)) }) };
+/** Copy `id` of the M465T. */
+export const m465t = (id: string, first = false): InsertFace => ({ ...M465T, id, rackBreak: first || undefined, html: (s) => ({ plate: plateSvg(id, rtOf(id, s)) }) });

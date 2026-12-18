@@ -29,3 +29,7 @@
 .pm-scale line { stroke: #1b1c19; }
 .pm-scale text { font-size: 30px; font-weight: 600; }
 .pm-scale .pm-sec { font-size: 26px; }
+
+/* M465M / M465T: the masking tape five lines big (user, 2026-12-17), its words wrapping */
+.ir-panel:has(.pm-art) .fx-tape { height: calc(var(--u, 4px) * 17); font-size: calc(var(--u, 4px) * 2.8); line-height: 1.15; padding: 0 calc(var(--u, 4px) * 2); }
+.ir-panel:has(.pm-art) .fx-tape .mtape-text { white-space: normal; text-align: center; overflow-wrap: anywhere; }
