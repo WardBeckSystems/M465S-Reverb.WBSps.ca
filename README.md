@@ -5,6 +5,7 @@
 |---|---|---|---|---|
 | **M465S Stereo Spring Reverb** | SPRING REVERB, LEFT AND RIGHT DECAY | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M465P Plate Reverb** | PLATE REVERB, LONG OR SHORT | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
+| **M465M Mono Plate** | MONO PLATE, ITS HANDWHEEL THE ONLY CONTROL | [#reverb](https://xtm.wbsps.ca/#reverb) (rack 4) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M423K Delay** | DELAY OF 1 TO 1000 MS | [#reverb](https://xtm.wbsps.ca/#reverb) | new module | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M400F Defective Module** | NOISE, BUZZ, HUM, FLUTTER AND CROSSTALK | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M400](https://github.com/WardBeckSystems/MODULES.UNSORTED.M400-Test-Jig) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 <!-- /made:top -->
@@ -30,6 +31,7 @@ settings keep their first ids:
 |---|---|---|
 | M465S | `RBX30` | `inserts/src/reverb.rs`, `Reverb::spring()` |
 | M465P | `REMT` | `inserts/src/reverb.rs`, `Reverb::plate()` |
+| M465M | `M465M` | `inserts/src/reverb.rs`, `Reverb::mono_plate()` |
 | M423K | `DLY-1K` | `inserts/src/delay.rs`, `Delay::new()` |
 | M400F | `RMA-404` | `inserts/src/rma404.rs`, `Rma404::new()` |
 

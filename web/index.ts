@@ -19,6 +19,7 @@ import { dly1k } from './DLY1K';
 import { RMA404 } from './RMA404';
 import { SONIC } from '../../src/modules/fx-faces';
 import { editTape, maskingTape, tapeStore } from '../../src/modules/masking-tape';
+export { m465m, wheelDrag } from './M465M';
 
 /**
  * The masking tapes of the modules. The user can write, colour or draw on them. Why: user, 2026-12-10: "masking tape

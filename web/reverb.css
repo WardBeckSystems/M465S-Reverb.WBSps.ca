@@ -19,3 +19,13 @@
 .dly-rings text { font: 700 2.4px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: var(--wbs-ink, #e8ecf2); }
 .dly-rings .dly-ring-u { font-size: 2px; opacity: 0.85; }
 .dly-ring-line { fill: none; stroke: var(--wbs-ink, #e8ecf2); stroke-width: 0.15; stroke-dasharray: 0.6 0.9; opacity: 0.45; }
+/* M465M: the plate's art fills the panel; the handwheel turns under a finger or the mouse (M465M.ts wheelDrag) */
+.pm-art { width: 100%; height: auto; display: block; border-radius: 2px; }
+.pm-art [data-pm-wheel] { cursor: grab; touch-action: none; }
+.pm-art [data-pm-wheel]:active { cursor: grabbing; }
+.pm-words text, .pm-scale text { font-family: Helvetica, Arial, sans-serif; fill: #1e201c; text-anchor: middle; }
+.pm-words text { font-size: 26px; font-weight: 500; }
+.pm-words .pm-small { font-size: 22px; }
+.pm-scale line { stroke: #1b1c19; }
+.pm-scale text { font-size: 30px; font-weight: 600; }
+.pm-scale .pm-sec { font-size: 26px; }
