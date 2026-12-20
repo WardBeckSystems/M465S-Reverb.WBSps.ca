@@ -5,8 +5,8 @@
  *
  * The id stays REMT (the insert, its flows, its settings). Only the number on the face is M465P.
  *
- * - The reverberation time scale of the plate's remote (min, 1 … 5 s, max): its pointer moves while the damper moves.
- * - LONG (4.5 s) and SHORT (1.8 s), square keys lit while in. Only one is in at a time.
+ * - The reverberation time scale of the plate's remote (`min`, 1 … 5 seconds, `max`): its pointer moves while the damper moves.
+ * - LONG (4.5 seconds) and SHORT (1.8 seconds), square keys lit while in. Only one is in at a time.
  * - The red lamp key: the plate is in (push: out).
  * - MIX at the bottom.
  *
@@ -15,16 +15,16 @@
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 
-/** The width of the panel and its centre line, mm. */
-const W = 55.49, C = W / 2;
+/** The width of the panel and its centre line, millimetres. */
+const PANEL_WIDTH = 55.49, CENTRE = PANEL_WIDTH / 2;
 
 /** The M465P panel. */
 const PANEL: Panel = {
-  w: W, top: 196, bottom: 20,
+  w: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
-    // The reverberation time, as the plate's remote shows it (user, 2026-12-17: "this is the scale", their photo): min,
-    // 1 … 5 s, max, the pointer at 4.5 s (LONG) or 1.8 s (SHORT), moving as the damper's motor (3 s from end to end).
-    // Was a vertical VU of the damper (2026-12-09). LONG and SHORT left of it (2026-12-10), square keys lit while in
+    // The reverberation time, as the plate's remote shows it (user, 2026-12-17: "this is the scale", their photo):
+    // `min`, 1 … 5 seconds, `max`, the pointer at 4.5 seconds (LONG) or 1.8 seconds (SHORT), moving as the damper's
+    // motor (3 seconds from end to end). Was a vertical VU (Volume Unit) meter of the damper (2026-12-09). LONG and SHORT left of it (2026-12-10), square keys lit while in
     // (user, 2026-12-17: "square long and short buttons"): their own lamps, no LEDs beside them.
     { kind: 'vu', at: [38, 150], w: 22, h: 80, meter: 'vu', rt: 'length' },
     { kind: 'text', at: [38, 106], s: 'REVERB TIME', size: 2.4 },
@@ -33,11 +33,11 @@ const PANEL: Panel = {
     { kind: 'push', key: 'length', label: 'SHORT (1.8 s: the damper against the plate)', at: [13, 128], d: 11, colour: 'white', value: 0, square: true },
     { kind: 'text', at: [13, 118], s: 'SHORT', size: 2.6 },
     // IN is next to its key, a little lower. A piece of masking tape (user, 2026-12-10).
-    { kind: 'push', key: 'insert', label: 'IN (the lamp: lit, the plate in)', at: [C, 88], d: 10, colour: 'red' },
-    { kind: 'text', at: [C + 9.5, 84], s: 'IN', size: 2.4 },
-    { kind: 'html', key: 'tape', at: [C, 68], w: 44 },
-    { kind: 'knob', key: 'mix', label: 'MIX', at: [C, 46], d: 10, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [100, 'WET']] },
-    { kind: 'text', at: [C, 30], s: 'MIX', size: 2.4 },
+    { kind: 'push', key: 'insert', label: 'IN (the lamp: lit, the plate in)', at: [CENTRE, 88], d: 10, colour: 'red' },
+    { kind: 'text', at: [CENTRE + 9.5, 84], s: 'IN', size: 2.4 },
+    { kind: 'html', key: 'tape', at: [CENTRE, 68], w: 44 },
+    { kind: 'knob', key: 'mix', label: 'MIX', at: [CENTRE, 46], d: 10, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [100, 'WET']] },
+    { kind: 'text', at: [CENTRE, 30], s: 'MIX', size: 2.4 },
   ],
 };
 

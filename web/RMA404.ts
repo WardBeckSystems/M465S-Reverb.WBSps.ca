@@ -6,7 +6,7 @@
  * The id stays RMA-404 (the insert, its flows, its settings). Only the number on the face is M400F.
  *
  * - One key for each fault, with its red lamp on a wire next to it: NOISE, BUZZ, HUM, FLUTTER, CROSSTALK.
- * - 60: the mains frequency for BUZZ and HUM (out: 50 Hz).
+ * - 60: the mains frequency for BUZZ and HUM (out: 50 hertz).
  * - The red IN key at the bottom.
  * - The amber FAULT lamp is on while one or more faults are in.
  *
@@ -15,21 +15,21 @@
 
 import type { InsertFace, Panel, PanelItem } from '../../src/modules/insert-rack';
 
-/** The width of the panel, mm. */
-const W = 55.49;
+/** The width of the panel, millimetres. */
+const PANEL_WIDTH = 55.49;
 /** Makes the row of one fault: label, key, wire and lamp. Why: the five faults have the same layout. */
-const row = (key: string, label: string, y: number, what: string): PanelItem[] => [
-  { kind: 'text', at: [W / 2, y + 8.5], s: label, size: 2.6 },
-  { kind: 'wire', from: [17, y], to: [40, y] },
-  { kind: 'push', key, label: `${label}: ${what}`, at: [17, y], d: 9.5, colour: 'white' },
-  { kind: 'led', label, at: [40, y], colour: 'red', when: ['insert', key] },
+const row = (key: string, label: string, rowHeight: number, what: string): PanelItem[] => [
+  { kind: 'text', at: [PANEL_WIDTH / 2, rowHeight + 8.5], s: label, size: 2.6 },
+  { kind: 'wire', from: [17, rowHeight], to: [40, rowHeight] },
+  { kind: 'push', key, label: `${label}: ${what}`, at: [17, rowHeight], d: 9.5, colour: 'white' },
+  { kind: 'led', label, at: [40, rowHeight], colour: 'red', when: ['insert', key] },
 ];
 
 /** The M400F panel. */
 const PANEL: Panel = {
-  w: W, top: 196, bottom: 20,
+  w: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'led', label: 'FAULT (any defect in)', at: [W / 2, 184], colour: 'amber', meter: 'fault', size: 5.5 },
+    { kind: 'led', label: 'FAULT (any defect in)', at: [PANEL_WIDTH / 2, 184], colour: 'amber', meter: 'fault', size: 5.5 },
     ...row('noise', 'NOISE', 160, 'hiss, pink, −50 dBFS'),
     ...row('buzz', 'BUZZ', 136, 'a ground-loop buzz at twice the mains, −46 dBFS'),
     ...row('hum', 'HUM', 112, 'mains hum and its 2nd and 3rd harmonics, −40 dBFS'),
@@ -38,7 +38,7 @@ const PANEL: Panel = {
     { kind: 'push', key: 'hz60', label: '60 Hz mains (out: 50 Hz)', at: [17, 42], d: 7, colour: 'black' },
     { kind: 'text', at: [17, 35], s: '60', size: 2.4 },
     // IN is next to its key, a little lower (user, 2026-12-10). A piece of masking tape at the bottom.
-    { kind: 'html', key: 'tape', at: [W / 2, 25], w: 44 },
+    { kind: 'html', key: 'tape', at: [PANEL_WIDTH / 2, 25], w: 44 },
     { kind: 'push', key: 'insert', label: 'IN', at: [40, 42], d: 9, colour: 'red' },
     { kind: 'text', at: [49, 38], s: 'IN', size: 2.4 },
   ],
