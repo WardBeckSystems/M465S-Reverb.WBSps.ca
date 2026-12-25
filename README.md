@@ -5,13 +5,16 @@
 |---|---|---|---|---|
 | **M465S Stereo Spring Reverb** | SPRING REVERB, LEFT AND RIGHT DECAY | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M465P Plate Reverb** | PLATE REVERB, LONG OR SHORT | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
-| **M465M Mono Plate** | MONO PLATE, ITS HANDWHEEL THE ONLY CONTROL | [#reverb](https://xtm.wbsps.ca/#reverb) (rack 4) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
+| **M465M Mono Plate Reverb** | MONO PLATE, ITS HANDWHEEL THE ONLY CONTROL | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
+| **M465T Stereo Plate Reverb** | STEREO PLATE: A PLATE A SIDE, ITS HANDWHEEL THE ONLY CONTROL | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M423K Delay** | DELAY OF 1 TO 1000 MS | [#reverb](https://xtm.wbsps.ca/#reverb) | new module | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M400F Defective Module** | NOISE, BUZZ, HUM, FLUTTER AND CROSSTALK | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M400](https://github.com/WardBeckSystems/MODULES.UNSORTED.M400-Test-Jig) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 <!-- /made:top -->
 
-The REVERB bucket of the Ward-Beck XTM. It holds reverbs, a delay, a defective module and a distortion, as inserts on
-the inputs of the router. One bucket of ten.
+This repository holds the reverb and delay faces of the Ward-Beck XTM. All are inserts on the inputs of the router.
+
+- The first bucket of ten holds M465S, M465P, M423K, M400F and M459S modules.
+- The fourth bucket holds three M465M mono plates and two M465T stereo plates.
 
 - The XTM shows it under **EFFECTS → REVERB** (the PROCESSORS drop-up of the footer).
 - The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs the DSP (`/api/racks`).
@@ -19,19 +22,21 @@ the inputs of the router. One bucket of ten.
 | Module | What it is | On its face |
 |---|---|---|
 | **M465S** ×2 | Stereo spring reverb | A square meter with tape for each return, DECAY LEFT (L, red) and RIGHT (R, green), 2 … 4.5 s |
-| **M465P** ×2 | Plate reverb | A vertical VU (the damping), LONG (4.5 s) and SHORT (1.8 s) keys with their lamps, the red lamp key (on: in), tape, MIX |
+| **M465P** ×2 | Plate reverb | A REVERB TIME scale (1 … 5 s), square LONG (4.5 s) and SHORT (1.8 s) keys, the red lamp key (lit: in), tape, MIX |
+| **M465M** ×3 | Mono plate reverb, two modules wide | A handwheel is the only control: 4 s to 1 s in one turn. A pointer, a scale, tape |
+| **M465T** ×2 | Stereo plate reverb, two modules wide | The face of the M465M, with a plate for each side |
 | **M423K** ×2 | Delay, 1 … 1000 ms | Four red dot-matrix digits, each with ▲ / ▼; the delay in m and ft; the TIME knob with ms, m and ft rings; TAP (push two times: the time between is the delay); tape; IN |
 | **M400F** ×2 | The defective module | A key and a lamp for each fault: NOISE (−50 dBFS pink), BUZZ (−46 dBFS), HUM (−40 dBFS, 2nd + 3rd harmonics), FLUTTER (0.6 Hz wow + 7 Hz), CROSSTALK (−30 dB, more at high frequencies); 60 / 50 Hz mains; IN; the FAULT lamp |
 | **M459S** SONIC ×2 | Distortion ([DIST.WBSps.ca](https://github.com/WardBeckSystems/M459S-SONIC.WBSps.ca)) | MAGIC, the HEAT lamp, tape, IN |
 
-These are new modules, not copies of older ones. The numbers on the faces are new. The inserts, their flows and their
-settings keep their first ids:
+The inserts, their flows and their settings keep their first ids:
 
 | On the face | Insert id | DSP in Ward-Beck-Plugin-Core |
 |---|---|---|
 | M465S | `RBX30` | `inserts/src/reverb.rs`, `Reverb::spring()` |
 | M465P | `REMT` | `inserts/src/reverb.rs`, `Reverb::plate()` |
 | M465M | `M465M` | `inserts/src/reverb.rs`, `Reverb::mono_plate()` |
+| M465T | `M465T` | `inserts/src/reverb.rs`, `Reverb::stereo_plate()` |
 | M423K | `DLY-1K` | `inserts/src/delay.rs`, `Delay::new()` |
 | M400F | `RMA-404` | `inserts/src/rma404.rs`, `Rma404::new()` |
 
@@ -84,6 +89,13 @@ Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Ta
 5. PUSH LONG or SHORT to set the tail.
 6. TURN MIX towards WET for more reverb.
 7. LISTEN to the .Reverbed flow at an M470W.
+
+**M465M Mono Plate Reverb and M465T Stereo Plate Reverb**
+
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. TURN the handwheel: 4 s to 1 s.
+4. WATCH the time under the pointer.
 
 **M423K Delay**
 
@@ -347,18 +359,24 @@ Insert id: `RBX30`, `REMT`, `DLY-1K` and `RMA-404`, in the list `MODULES` of [`w
 
 | Export | File | What it is |
 |---|---|---|
-| `dly1k(id)` | [web/DLY1K.ts](web/DLY1K.ts) | Makes an M423K face with id `id`. |
+| `delayFace(id)` | [web/DLY1K.ts](web/DLY1K.ts) | Makes an M423K face with id `id`. |
+| `plateSvg(id, reverberationTime)` | [web/M465M.ts](web/M465M.ts) | The plate's art: particle board, the steel plate and its words, the scale, the pointer, the open handwheel. |
+| `wheelDrag(pointerEvent)` | [web/M465M.ts](web/M465M.ts) | Turns the wheel under a pointer that went down on it: the wheel follows the pointer's angle round the pivot, one turn from stop to stop; let go moving, it … |
+| `const M465M` | [web/M465M.ts](web/M465M.ts) | The M465M face. |
+| `const m465m` | [web/M465M.ts](web/M465M.ts) | Copy `id` of the M465M, its art keyed to it; `first`: it starts a bucket. |
+| `const M465T` | [web/M465M.ts](web/M465M.ts) | The M465T, the stereo plate: the same face over a plate a side. |
+| `const m465t` | [web/M465M.ts](web/M465M.ts) | Copy `id` of the M465T. |
 | `const RBX30` | [web/RBX30.ts](web/RBX30.ts) | The M465S face. |
 | `const REMT` | [web/REMT.ts](web/REMT.ts) | The M465P face. |
 | `const RMA404` | [web/RMA404.ts](web/RMA404.ts) | The M400F face. |
 | `const REVERB_TAPES` | [web/index.ts](web/index.ts) | The masking tapes of the modules. |
-| `const taped` | [web/index.ts](web/index.ts) | Gives face `f` with its tapes: each html part with a key that starts with "tape" gets its own piece, by module id. |
+| `const taped` | [web/index.ts](web/index.ts) | Gives `face` with its tapes: each html part with a key that starts with "tape" gets its own piece, by module id. |
 | `const REVERB_FACES` | [web/index.ts](web/index.ts) | All the faces of the REVERB bucket, in bucket order. |
 | `class ReverbView` | [web/index.ts](web/index.ts) | The REVERB view. |
 
 The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `decay_l`, `decay_r`, `length`, `insert`, `mix`, `ms`, `noise`, `buzz`, `hum`, `flutter`, `crosstalk`, `hz60`.
 
-`data-*` handles (the code looks for them): `data-mtape`.
+`data-*` handles (the code looks for them): `data-mtape`, `data-pm-wheel`.
 
 `data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-ir-key`, `data-ir-kind`, `data-ir-max`, `data-ir-min`, `data-ir-mod`, `data-ir-step`.
 <!-- /made:hooks -->
@@ -403,6 +421,7 @@ Make a module by its insert id. Settings go in as JSON:
 |---|---|
 | `RBX30` | `decay_l`, `decay_r` 2 … 4.5 s; `mix` 0 … 100 % (30 at the start, not on the face); `insert` |
 | `REMT` | `length` 1 LONG, 0 SHORT; `mix` 0 … 100 %; `insert` |
+| `M465M`, `M465T` | `rt` 1 … 4 s (the handwheel); `mix` 0 … 100 % (30 at the start, not on the face); `insert` |
 | `DLY-1K` | `ms` 1 … 1000; `insert` |
 | `RMA-404` | `noise`, `buzz`, `hum`, `flutter`, `crosstalk`, `hz60`, `insert` |
 
@@ -414,14 +433,14 @@ Make a module by its insert id. Settings go in as JSON:
 - **As a face**: the XTM mounts this repo as `Reverb.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/reverb-view.ts`):
 
   ```ts
-  import { REVERB_FACES, REVERB_TAPES, taped } from '../../Reverb.WBSps.ca/web';
+  import { REVERB_FACES, REVERB_TAPES, taped, m465m, m465t, wheelDrag } from '../../Reverb.WBSps.ca/web';
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
 
 - **In Rust:** the crate above. It has no I/O and no threads.
 - **In the Audio Tap or the XTM:** the insert ids above (a second copy: `RBX30.2`).
-- **The faces:** `RBX30`, `REMT`, `dly1k(id)` and `RMA404` in `web/` are data (`InsertFace`). The XTM's `InsertRack`
+- **The faces:** `RBX30`, `REMT`, `delayFace(id)`, `m465m(id)`, `m465t(id)` and `RMA404` in `web/` are data (`InsertFace`). The XTM's `InsertRack`
   draws them. `taped` adds the masking tape.
 
 ## Test
@@ -441,12 +460,32 @@ node tools/module-test.mjs Reverb.WBSps.ca
 | `web/index.ts` | The bucket of ten (`REVERB_FACES`), the masking tapes, and `ReverbView` |
 | `web/RBX30.ts` | The M465S face |
 | `web/REMT.ts` | The M465P face |
-| `web/DLY1K.ts` | The M423K face (`dly1k`): digits, distance and rings |
+| `web/DLY1K.ts` | The M423K face (`delayFace`): digits, distance and rings |
+| `web/M465M.ts` | The M465M and M465T faces and the handwheel drag (`wheelDrag`) |
+| `docs/example.rs` | A small Rust program that uses the M465P insert |
 | `web/RMA404.ts` | The M400F face |
 | `web/reverb.css` | The styles of the faces (digits, rings, tapes) |
 | `test/module-test.json` | The view, the models and the API keys that `tools/module-test.mjs` checks |
 
 `web/index.ts` gets the SONIC face from the shell (`src/modules/fx-faces.ts`), not from DIST.WBSps.ca.
+
+## MIDI 2.0
+
+The MIDI (Musical Instrument Digital Interface) 2.0 profile is a draft: [midi/README.md](midi/README.md) and
+[midi/profile.json](midi/profile.json). `tools/midi2_profiles.py` of the WBSps.ca workspace generates the two files. Do not edit them by hand.
+The profile lists the parameters of the full `racks` plugin of the Audio Tap. The parameters of this module start with `racks/rbx30/`, `racks/remt/`, `racks/m465m/`, `racks/m465t/`, `racks/dly-1k/` or `racks/rma-404/`.
+
+## Install
+
+A module has no installer of its own. The DSP is part of the Audio Tap. The faces are part of the XTM.
+
+1. Install the [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) from its latest release:
+   - Linux: unpack `ward-beck-audio-tap-linux.tar.gz`. Then run `bash install.sh`.
+   - macOS 14.2 or later (developer preview): unzip `ward-beck-audio-tap-macos.zip`. Then run `bash install.sh`.
+   - Windows (developer preview): unzip `ward-beck-audio-tap-dos.zip`. Then start `WARD-BECK-TAP.bat`.
+2. Open https://xtm.wbsps.ca. Allow the browser to reach devices on your network, if it asks.
+
+A release holds a change to this module only if it was built after that change.
 
 ## Licence
 

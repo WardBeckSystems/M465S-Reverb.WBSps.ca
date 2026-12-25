@@ -1,6 +1,6 @@
 # Test: REVERB bucket
 
-The M465S, M465P, M423K, M400F and M459S SONIC modules as inserts on the inputs of the router.
+The M465S, M465P, M465M, M465T, M423K, M400F and M459S SONIC modules as inserts on the inputs of the router.
 
 ## Automated test
 
@@ -22,6 +22,8 @@ The command uses [test/module-test.json](test/module-test.json). It checks these
 Exit 0: each check passed or was skipped. On a failure, the reason is below the summary table. The screenshot is in
 the scratch folder.
 
+The DSP tests are in [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core). Run `cargo test -p wbs-inserts` there.
+
 ## Test by hand
 
 Start the Audio Tap (`http://localhost:8467`) and open the XTM.
@@ -34,6 +36,8 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM.
    pushes becomes the delay. Push IN to put the delay in.
 5. M400F: push NOISE, BUZZ, HUM, FLUTTER and CROSSTALK, one at a time. Make sure that each lamp comes on and that
    you hear the fault. Set the 60 / 50 Hz mains.
+6. M465M and M465T (fourth bucket): turn the handwheel from stop to stop. Make sure that the pointer goes from 4 s
+   to 1 s and that the tail becomes shorter.
 
 Last test by hand: not recorded.
 
