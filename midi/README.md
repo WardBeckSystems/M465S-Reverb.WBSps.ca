@@ -35,3 +35,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m465t/pre_drive` | number |
 | `racks/m465t/pre_gain_db` | number |
 | `racks/m465t/rt` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.

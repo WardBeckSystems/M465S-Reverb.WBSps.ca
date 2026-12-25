@@ -50,8 +50,6 @@
         {
           "path": "racks/m465m/mix",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         },
@@ -94,8 +92,6 @@
         {
           "path": "racks/m465m/rt",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         },
@@ -106,8 +102,6 @@
         {
           "path": "racks/m465t/mix",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         },
@@ -150,8 +144,6 @@
         {
           "path": "racks/m465t/rt",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         }
