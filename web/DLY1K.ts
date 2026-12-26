@@ -36,7 +36,9 @@ const PANEL: Panel = {
     // A piece of masking tape. IN is next to its key, a little lower (user, 2026-12-10).
     { kind: 'html', key: 'tape', at: [CENTRE, 54], w: 44 },
     { kind: 'push', key: 'insert', label: 'IN (lit: delayed)', at: [CENTRE, 34], d: 9, colour: 'red' },
-    { kind: 'text', at: [CENTRE + 9, 30], s: 'IN', size: 2.4 },
+    // IN reads from its key to the lamp on the right (user, 2026-12-23)
+    { kind: 'text', at: [CENTRE + 7.4, 34], s: 'IN', size: 2.4 },
+    { kind: 'led', label: 'IN', at: [CENTRE + 13.5, 34], colour: 'red', when: ['insert'] },
   ],
 };
 

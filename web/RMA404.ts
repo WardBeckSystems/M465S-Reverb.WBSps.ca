@@ -40,7 +40,9 @@ const PANEL: Panel = {
     // IN is next to its key, a little lower (user, 2026-12-10). A piece of masking tape at the bottom.
     { kind: 'html', key: 'tape', at: [PANEL_WIDTH / 2, 25], w: 44 },
     { kind: 'push', key: 'insert', label: 'IN', at: [40, 42], d: 9, colour: 'red' },
-    { kind: 'text', at: [49, 38], s: 'IN', size: 2.4 },
+    // IN reads from its key to the lamp on the right (user, 2026-12-23)
+    { kind: 'text', at: [47, 42], s: 'IN', size: 2.4 },
+    { kind: 'led', label: 'IN', at: [51.5, 42], colour: 'red', when: ['insert'] },
   ],
 };
 
