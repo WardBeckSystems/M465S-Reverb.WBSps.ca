@@ -41,10 +41,34 @@
         "ResourceList",
         "DeviceInfo",
         "X-State",
-        "X-ParameterList",
-        "X-Blocks"
+        "X-ParameterList"
       ],
       "parameters": [
+        {
+          "path": "inputs/racks/dly-Nk-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/dly-Nk-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/dly-Nk-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
         {
           "path": "inputs/racks/mNm-read-N/source",
           "group": "input",
@@ -93,6 +117,136 @@
           "min": -120.0,
           "max": 24.0,
           "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/rbxN-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/rbxN-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/rbxN-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/remt-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/remt-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/remt-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "inputs/racks/rma-N-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/rma-N-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/rma-N-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/dly-1k/insert",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/dly-1k/ms",
+          "group": "parameter",
+          "kind": "number",
+          "min": 1.0,
+          "max": 1000.0,
+          "step": 1.0,
+          "unit": "ms"
+        },
+        {
+          "path": "racks/dly-1k/on",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/dly-1k/out_db",
+          "group": "parameter",
+          "kind": "number",
+          "min": -20.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/dly-1k/out_drive",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/dly-1k/pre_drive",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/dly-1k/pre_gain_db",
+          "group": "parameter",
+          "kind": "number",
+          "min": -20.0,
+          "max": 40.0,
+          "step": 0.5,
           "unit": "dB"
         },
         {
@@ -222,6 +376,219 @@
           "max": 4.0,
           "step": 0.1,
           "unit": "s"
+        },
+        {
+          "path": "racks/rbx30/decay_l",
+          "group": "parameter",
+          "kind": "number",
+          "min": 2.0,
+          "max": 4.5,
+          "step": 0.1,
+          "unit": "s"
+        },
+        {
+          "path": "racks/rbx30/decay_r",
+          "group": "parameter",
+          "kind": "number",
+          "min": 2.0,
+          "max": 4.5,
+          "step": 0.1,
+          "unit": "s"
+        },
+        {
+          "path": "racks/rbx30/insert",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rbx30/mix",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/rbx30/on",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rbx30/out_db",
+          "group": "parameter",
+          "kind": "number",
+          "min": -20.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/rbx30/out_drive",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/rbx30/pre_drive",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/rbx30/pre_gain_db",
+          "group": "parameter",
+          "kind": "number",
+          "min": -20.0,
+          "max": 40.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/remt/insert",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/remt/length",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 1.0,
+          "unit": ""
+        },
+        {
+          "path": "racks/remt/mix",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/remt/on",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/remt/out_db",
+          "group": "parameter",
+          "kind": "number",
+          "min": -20.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/remt/out_drive",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/remt/pre_drive",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/remt/pre_gain_db",
+          "group": "parameter",
+          "kind": "number",
+          "min": -20.0,
+          "max": 40.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/rma/buzz",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rma/crosstalk",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rma/flutter",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rma/hum",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rma/hz60",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rma/insert",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rma/noise",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rma/on",
+          "group": "parameter",
+          "kind": "bool"
+        },
+        {
+          "path": "racks/rma/out_db",
+          "group": "parameter",
+          "kind": "number",
+          "min": -20.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/rma/out_drive",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/rma/pre_drive",
+          "group": "parameter",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
+        },
+        {
+          "path": "racks/rma/pre_gain_db",
+          "group": "parameter",
+          "kind": "number",
+          "min": -20.0,
+          "max": 40.0,
+          "step": 0.5,
+          "unit": "dB"
         }
       ]
     }
