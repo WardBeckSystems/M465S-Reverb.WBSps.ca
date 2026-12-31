@@ -43,6 +43,328 @@ The inserts, their flows and their settings keep their first ids:
 The DSP is in Ward-Beck-Plugin-Core `inserts/src/reverb.rs`, `delay.rs` and `rma404.rs`. The browser (WebAssembly) and the buckets
 of the Audio Tap run the same Rust.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+- M465S Stereo Spring Reverb
+- M465P Plate Reverb
+- M465M Mono Plate Reverb
+- M465T Stereo Plate Reverb
+- M423K Delay
+- M400F Defective Module
+
+### M465S Stereo Spring Reverb
+
+#### What it is for
+
+The M465S adds the sound of a spring reverb, with a separate length for left and right. Use it on a vocal or a guitar.
+
+#### How it works
+
+The Audio Tap runs the M465S as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Reverbed at the end; the source flow does not change. The odd channels use the LEFT spring and the even channels use the RIGHT spring. The module mixes 30 % of the reverb with the source. It has no key to put it out and no mix knob.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Reverbed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **VU meter** | Two meters, the upper for left and the lower for right. Each shows the level of the reverb, not of the source. |
+| 3 | **Masking tape** | A strip on each meter to write on. Click it to write, to colour it or to draw on it. |
+| 4 | **DECAY LEFT** | The red knob sets the length of the left reverb, from 2 to 4.5 s. It starts at 3 s. |
+| 5 | **DECAY RIGHT** | The green knob sets the length of the right reverb, from 2 to 4.5 s. It starts at 3 s. |
+
+#### How to put a spring reverb on a vocal
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Turn the red L knob to 3.
+3. Turn the green R knob to 3.
+4. Look that the two meters move after each word.
+5. At an M470W, pick the .Reverbed flow at HEADPHONE and push LISTEN.
+
+**Result:** The vocal has a reverb of 3 s on both sides.
+
+#### How to make the reverb wider
+
+1. Turn the red L knob to 2,5.
+2. Turn the green R knob to 3,5.
+3. Listen on two loudspeakers.
+
+**Result:** The end of the reverb moves to the right side.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The meters rest while the source plays. | The module has no source, or the source is silent. | Look at the IN bars in the drawer, and pick the source at RECEIVER. |
+| You hear no reverb. | You listen to the source flow. | Pick the .Reverbed flow at the listener. |
+| There is too much reverb. | The mix is fixed at 30 %. | Use an M465P, which has a MIX knob. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- Pick — none — at RECEIVER to stop the module.
+
+### M465P Plate Reverb
+
+#### What it is for
+
+The M465P adds the sound of a reverb plate with two lengths, LONG and SHORT, and a MIX knob. A plate is a big sheet of steel that rings like a room. Use it on a voice or an orchestra.
+
+#### How it works
+
+The Audio Tap runs the M465P as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Reverbed at the end; the source flow does not change. LONG and SHORT move a damper toward or away from the plate. The damper needs about 3 s from end to end, and the reverb changes with it.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Reverbed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **LONG** | Selects a reverb of 4.5 s. The key lights while it is in. The module starts here. |
+| 3 | **SHORT** | Selects a reverb of 1.8 s. The key lights while it is in. |
+| 4 | **REVERB TIME** | The pointer shows the length of the reverb, from min over 1 to 5 s to max. It moves while the damper moves. |
+| 5 | **IN** | The red key puts the module in or out. It starts in and lights while it is in. When it is out, the sound goes straight through. |
+| 6 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+| 7 | **MIX** | Sets the balance between the source and the reverb, from DRY to WET. It starts at 30 %. |
+
+#### How to put a reverb on a voice
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push IN until it lights.
+3. Push SHORT.
+4. Wait until the pointer stands still.
+5. Turn MIX until the reverb is loud enough.
+6. At an M470W, pick the .Reverbed flow at HEADPHONE and push LISTEN.
+
+**Result:** The voice has a reverb of 1.8 s.
+
+#### How to feed a separate reverb return
+
+1. Turn MIX to WET.
+2. Push LONG.
+3. Pick the .Reverbed flow at a free channel of the mixer.
+4. Mix it with the source there.
+
+**Result:** The .Reverbed flow has only reverb, and the mixer sets how much you hear.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The length does not change at once. | The damper needs about 3 s to move. | Wait until the pointer stands still. |
+| You hear only reverb and no source. | MIX is at WET. | Turn MIX toward DRY. |
+| The controls move, but the sound does not change. | You listen to the source flow, or IN is out. | Pick the .Reverbed flow at the listener, and push IN until its lamp lights. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+### M465M Mono Plate Reverb
+
+#### What it is for
+
+The M465M adds the sound of a mono reverb plate. A plate is a big sheet of steel that rings like a room. Its only control is a handwheel for the length of the reverb.
+
+#### How it works
+
+The Audio Tap runs the M465M as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Reverbed at the end; the source flow does not change. One plate works for all channels. It gets their sum and gives each channel the same reverb. The module mixes 30 % of the reverb with the source. It has no key to put it out and no mix knob.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Reverbed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Handwheel** | Sets the length of the reverb, from 4 s to 1 s. Drag it round: one full turn clockwise goes from 4 s to 1 s. It starts at 2.5 s. |
+| 3 | **Scale and pointer** | Show the length of the reverb in seconds. |
+| 4 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+
+#### How to give a voice a short plate reverb
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Drag the handwheel clockwise.
+3. Stop when the pointer is near 1.
+4. At an M470W, pick the .Reverbed flow at HEADPHONE and push LISTEN.
+
+**Result:** The voice has a short reverb of about 1 s.
+
+#### How to give music a long reverb
+
+1. Drag the handwheel counterclockwise.
+2. Stop when the pointer is at 4.
+3. Stop the music and listen to the end of the reverb.
+
+**Result:** The reverb rings for about 4 s.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The wheel turns on after you let it go. | It is heavy and coasts, as a real handwheel does. | Hold the wheel still before you let it go. |
+| The wheel does not turn farther. | It is at its stop, 4 s or 1 s. | Turn it the other way. |
+| You hear no reverb. | You listen to the source flow. | Pick the .Reverbed flow at the listener. |
+| The wheel turns, but there is no sound. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- Pick — none — at RECEIVER to stop the module.
+
+### M465T Stereo Plate Reverb
+
+#### What it is for
+
+The M465T adds the sound of a stereo reverb plate. A plate is a big sheet of steel that rings like a room. Its only control is a handwheel for the length of the reverb.
+
+#### How it works
+
+The Audio Tap runs the M465T as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Reverbed at the end; the source flow does not change. Left and right each have their own plate, so the reverb is wide. The module mixes 30 % of the reverb with the source. It has no key to put it out and no mix knob.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Reverbed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Handwheel** | Sets the length of the reverb, from 4 s to 1 s. Drag it round: one full turn clockwise goes from 4 s to 1 s. It starts at 2.5 s. |
+| 3 | **Scale and pointer** | Show the length of the reverb in seconds. |
+| 4 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+
+#### How to give a voice a short plate reverb
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Drag the handwheel clockwise.
+3. Stop when the pointer is near 1.
+4. At an M470W, pick the .Reverbed flow at HEADPHONE and push LISTEN.
+
+**Result:** The voice has a short reverb of about 1 s.
+
+#### How to give music a long reverb
+
+1. Drag the handwheel counterclockwise.
+2. Stop when the pointer is at 4.
+3. Stop the music and listen to the end of the reverb.
+
+**Result:** The reverb rings for about 4 s.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The wheel turns on after you let it go. | It is heavy and coasts, as a real handwheel does. | Hold the wheel still before you let it go. |
+| The wheel does not turn farther. | It is at its stop, 4 s or 1 s. | Turn it the other way. |
+| You hear no reverb. | You listen to the source flow. | Pick the .Reverbed flow at the listener. |
+| The wheel turns, but there is no sound. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- Pick — none — at RECEIVER to stop the module.
+
+### M423K Delay
+
+#### What it is for
+
+The M423K makes a sound late by 1 to 1000 ms. Use it to line up sound with a picture or with a loudspeaker that is far away.
+
+#### How it works
+
+The Audio Tap runs the M423K as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Delayed at the end; the source flow does not change. All channels are late by the same time. The digits, the knob and TAP all set the one delay.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Delayed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **▲ and ▼** | Change one digit of the delay: thousands, hundreds, tens or ones of a millisecond. The delay starts at 100 ms. |
+| 3 | **Digits** | Show the delay in ms. |
+| 4 | **Distance line** | Shows how far sound travels in that time, in metres and in feet. |
+| 5 | **TIME** | Sets the delay, from 1 to 1000 ms. The rings around the knob show ms, metres and feet. |
+| 6 | **TAP** | Push it twice. The time between the two pushes becomes the delay. |
+| 7 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+| 8 | **IN** | The red key puts the module in or out. It starts in. The lamp at its right lights while it is in. When it is out, the sound goes straight through. |
+
+#### How to line up a voice with a late picture
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push IN until its lamp lights.
+3. Push ▼ on the hundreds until the digits are near the delay of the picture.
+4. Look at the lips of a talker and listen to the .Delayed flow.
+5. Push ▲ or ▼ on the tens and ones until lips and voice agree.
+
+**Result:** The voice and the lips agree.
+
+#### How to delay a loudspeaker that is nearer to the audience
+
+1. Measure the distance between the front and the second loudspeaker.
+2. Turn TIME until the distance line shows that distance.
+3. Pick the .Delayed flow at the feed of the second loudspeaker.
+
+**Result:** The sound of both loudspeakers arrives together.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| TAP does not change the delay. | The two pushes were more than 1 s apart. | Push TAP twice within 1 s. |
+| You hear a click when you change the delay. | The module jumps to the new time at once. | Change the delay in a pause. |
+| The delay does not go above 1000 ms. | This is the longest delay of the module. | Use an M423, which goes to 60 s. |
+| The controls move, but the sound does not change. | You listen to the source flow, or IN is out. | Pick the .Delayed flow at the listener, and push IN until its lamp lights. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+### M400F Defective Module
+
+#### What it is for
+
+The M400F adds the faults of a bad signal path to a clean sound: hiss, buzz, hum, flutter and crosstalk. Use it to train ears or to test equipment that must find a fault.
+
+#### How it works
+
+The Audio Tap runs the M400F as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Defective at the end; the source flow does not change. Each fault has its own key, and several faults can work together. All faults start out.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Defective, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **FAULT** | The amber lamp at the top lights while any fault is in. |
+| 3 | **NOISE** | Adds hiss at −50 dBFS. Its red lamp lights while it works. |
+| 4 | **BUZZ** | Adds a buzz at twice the mains frequency, at −46 dBFS. |
+| 5 | **HUM** | Adds mains hum with two harmonics, at −40 dBFS. |
+| 6 | **FLUTTER** | Makes the pitch move, as on a bad tape machine. |
+| 7 | **CROSSTALK** | Lets each channel hear its neighbours, 30 dB lower and stronger at high tones. |
+| 8 | **60** | The black key sets the mains frequency for BUZZ and HUM: in for 60 Hz, out for 50 Hz. It starts in. |
+| 9 | **IN** | The red key puts the module in or out. It starts in. The lamp at its right lights while it is in. When it is out, the sound goes straight through. |
+| 10 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+
+#### How to train a person to know mains hum
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push IN until its lamp lights.
+3. Set 60 for the mains of your country.
+4. At an M470W, pick the .Defective flow at HEADPHONE and push LISTEN.
+5. Push HUM in and out.
+6. Push BUZZ in and out, and compare the two.
+
+**Result:** The person hears the difference between hum and buzz.
+
+#### How to test a module that removes noise
+
+1. Push NOISE and HUM in.
+2. At the module under test, pick the .Defective flow.
+3. Compare its output with the .Defective flow.
+4. Push NOISE and HUM out.
+
+**Result:** You hear how much of the faults the module removes.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| CROSSTALK does nothing. | The flow has only one channel. | Use a flow with two or more channels. |
+| A lamp of a fault stays dark while its key is in. | IN is out. | Push IN until its lamp lights. |
+| A programme has hum or hiss, and nobody knows why. | It takes the .Defective flow. | Pick the source flow, or push all fault keys out. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- Do not leave this module in a path to air.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

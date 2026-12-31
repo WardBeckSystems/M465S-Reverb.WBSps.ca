@@ -1,0 +1,596 @@
+{
+  "modules": [
+    {
+      "model": "M465S",
+      "name": "Stereo Spring Reverb",
+      "purpose": "The M465S adds the sound of a spring reverb, with a separate length for left and right. Use it on a vocal or a guitar.",
+      "works": "The Audio Tap runs the M465S as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Reverbed at the end; the source flow does not change. The odd channels use the LEFT spring and the even channels use the RIGHT spring. The module mixes 30 % of the reverb with the source. It has no key to put it out and no mix knob.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Reverbed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "VU meter",
+          "does": "Two meters, the upper for left and the lower for right. Each shows the level of the reverb, not of the source.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip on each meter to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        },
+        {
+          "name": "DECAY LEFT",
+          "does": "The red knob sets the length of the left reverb, from 2 to 4.5 s. It starts at 3 s.",
+          "match": [
+            "decay_l"
+          ]
+        },
+        {
+          "name": "DECAY RIGHT",
+          "does": "The green knob sets the length of the right reverb, from 2 to 4.5 s. It starts at 3 s.",
+          "match": [
+            "decay_r"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "put a spring reverb on a vocal",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Turn the red L knob to 3.",
+            "Turn the green R knob to 3.",
+            "Look that the two meters move after each word.",
+            "At an M470W, pick the .Reverbed flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The vocal has a reverb of 3 s on both sides."
+        },
+        {
+          "title": "make the reverb wider",
+          "steps": [
+            "Turn the red L knob to 2,5.",
+            "Turn the green R knob to 3,5.",
+            "Listen on two loudspeakers."
+          ],
+          "result": "The end of the reverb moves to the right side."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The meters rest while the source plays.",
+          "cause": "The module has no source, or the source is silent.",
+          "remedy": "Look at the IN bars in the drawer, and pick the source at RECEIVER."
+        },
+        {
+          "sign": "You hear no reverb.",
+          "cause": "You listen to the source flow.",
+          "remedy": "Pick the .Reverbed flow at the listener."
+        },
+        {
+          "sign": "There is too much reverb.",
+          "cause": "The mix is fixed at 30 %.",
+          "remedy": "Use an M465P, which has a MIX knob."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "Pick — none — at RECEIVER to stop the module."
+      ]
+    },
+    {
+      "model": "M465P",
+      "name": "Plate Reverb",
+      "purpose": "The M465P adds the sound of a reverb plate with two lengths, LONG and SHORT, and a MIX knob. A plate is a big sheet of steel that rings like a room. Use it on a voice or an orchestra.",
+      "works": "The Audio Tap runs the M465P as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Reverbed at the end; the source flow does not change. LONG and SHORT move a damper toward or away from the plate. The damper needs about 3 s from end to end, and the reverb changes with it.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Reverbed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "LONG",
+          "does": "Selects a reverb of 4.5 s. The key lights while it is in. The module starts here.",
+          "match": [
+            "LONG"
+          ]
+        },
+        {
+          "name": "SHORT",
+          "does": "Selects a reverb of 1.8 s. The key lights while it is in.",
+          "match": [
+            "SHORT"
+          ]
+        },
+        {
+          "name": "REVERB TIME",
+          "does": "The pointer shows the length of the reverb, from min over 1 to 5 s to max. It moves while the damper moves.",
+          "match": [
+            ".ir-vu",
+            ".ir-vut",
+            "[class*=ir-vu]",
+            "[class*=reverb]"
+          ]
+        },
+        {
+          "name": "IN",
+          "does": "The red key puts the module in or out. It starts in and lights while it is in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        },
+        {
+          "name": "MIX",
+          "does": "Sets the balance between the source and the reverb, from DRY to WET. It starts at 30 %.",
+          "match": [
+            "mix"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "put a reverb on a voice",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push IN until it lights.",
+            "Push SHORT.",
+            "Wait until the pointer stands still.",
+            "Turn MIX until the reverb is loud enough.",
+            "At an M470W, pick the .Reverbed flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The voice has a reverb of 1.8 s."
+        },
+        {
+          "title": "feed a separate reverb return",
+          "steps": [
+            "Turn MIX to WET.",
+            "Push LONG.",
+            "Pick the .Reverbed flow at a free channel of the mixer.",
+            "Mix it with the source there."
+          ],
+          "result": "The .Reverbed flow has only reverb, and the mixer sets how much you hear."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The length does not change at once.",
+          "cause": "The damper needs about 3 s to move.",
+          "remedy": "Wait until the pointer stands still."
+        },
+        {
+          "sign": "You hear only reverb and no source.",
+          "cause": "MIX is at WET.",
+          "remedy": "Turn MIX toward DRY."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or IN is out.",
+          "remedy": "Pick the .Reverbed flow at the listener, and push IN until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M465M",
+      "name": "Mono Plate Reverb",
+      "purpose": "The M465M adds the sound of a mono reverb plate. A plate is a big sheet of steel that rings like a room. Its only control is a handwheel for the length of the reverb.",
+      "works": "The Audio Tap runs the M465M as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Reverbed at the end; the source flow does not change. One plate works for all channels. It gets their sum and gives each channel the same reverb. The module mixes 30 % of the reverb with the source. It has no key to put it out and no mix knob.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Reverbed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Handwheel",
+          "does": "Sets the length of the reverb, from 4 s to 1 s. Drag it round: one full turn clockwise goes from 4 s to 1 s. It starts at 2.5 s.",
+          "match": [
+            ".pm-wheel"
+          ]
+        },
+        {
+          "name": "Scale and pointer",
+          "does": "Show the length of the reverb in seconds.",
+          "match": [
+            ".pm-scale",
+            ".pm-pointer"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "give a voice a short plate reverb",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Drag the handwheel clockwise.",
+            "Stop when the pointer is near 1.",
+            "At an M470W, pick the .Reverbed flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The voice has a short reverb of about 1 s."
+        },
+        {
+          "title": "give music a long reverb",
+          "steps": [
+            "Drag the handwheel counterclockwise.",
+            "Stop when the pointer is at 4.",
+            "Stop the music and listen to the end of the reverb."
+          ],
+          "result": "The reverb rings for about 4 s."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The wheel turns on after you let it go.",
+          "cause": "It is heavy and coasts, as a real handwheel does.",
+          "remedy": "Hold the wheel still before you let it go."
+        },
+        {
+          "sign": "The wheel does not turn farther.",
+          "cause": "It is at its stop, 4 s or 1 s.",
+          "remedy": "Turn it the other way."
+        },
+        {
+          "sign": "You hear no reverb.",
+          "cause": "You listen to the source flow.",
+          "remedy": "Pick the .Reverbed flow at the listener."
+        },
+        {
+          "sign": "The wheel turns, but there is no sound.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "Pick — none — at RECEIVER to stop the module."
+      ]
+    },
+    {
+      "model": "M465T",
+      "name": "Stereo Plate Reverb",
+      "purpose": "The M465T adds the sound of a stereo reverb plate. A plate is a big sheet of steel that rings like a room. Its only control is a handwheel for the length of the reverb.",
+      "works": "The Audio Tap runs the M465T as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Reverbed at the end; the source flow does not change. Left and right each have their own plate, so the reverb is wide. The module mixes 30 % of the reverb with the source. It has no key to put it out and no mix knob.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Reverbed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Handwheel",
+          "does": "Sets the length of the reverb, from 4 s to 1 s. Drag it round: one full turn clockwise goes from 4 s to 1 s. It starts at 2.5 s.",
+          "match": [
+            ".pm-wheel"
+          ]
+        },
+        {
+          "name": "Scale and pointer",
+          "does": "Show the length of the reverb in seconds.",
+          "match": [
+            ".pm-scale",
+            ".pm-pointer"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "give a voice a short plate reverb",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Drag the handwheel clockwise.",
+            "Stop when the pointer is near 1.",
+            "At an M470W, pick the .Reverbed flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The voice has a short reverb of about 1 s."
+        },
+        {
+          "title": "give music a long reverb",
+          "steps": [
+            "Drag the handwheel counterclockwise.",
+            "Stop when the pointer is at 4.",
+            "Stop the music and listen to the end of the reverb."
+          ],
+          "result": "The reverb rings for about 4 s."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The wheel turns on after you let it go.",
+          "cause": "It is heavy and coasts, as a real handwheel does.",
+          "remedy": "Hold the wheel still before you let it go."
+        },
+        {
+          "sign": "The wheel does not turn farther.",
+          "cause": "It is at its stop, 4 s or 1 s.",
+          "remedy": "Turn it the other way."
+        },
+        {
+          "sign": "You hear no reverb.",
+          "cause": "You listen to the source flow.",
+          "remedy": "Pick the .Reverbed flow at the listener."
+        },
+        {
+          "sign": "The wheel turns, but there is no sound.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "Pick — none — at RECEIVER to stop the module."
+      ]
+    },
+    {
+      "model": "M423K",
+      "name": "Delay",
+      "purpose": "The M423K makes a sound late by 1 to 1000 ms. Use it to line up sound with a picture or with a loudspeaker that is far away.",
+      "works": "The Audio Tap runs the M423K as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Delayed at the end; the source flow does not change. All channels are late by the same time. The digits, the knob and TAP all set the one delay.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Delayed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "▲ and ▼",
+          "does": "Change one digit of the delay: thousands, hundreds, tens or ones of a millisecond. The delay starts at 100 ms.",
+          "match": [
+            ".dly-step"
+          ]
+        },
+        {
+          "name": "Digits",
+          "does": "Show the delay in ms.",
+          "match": [
+            ".dly-dm"
+          ]
+        },
+        {
+          "name": "Distance line",
+          "does": "Shows how far sound travels in that time, in metres and in feet.",
+          "match": [
+            ".dly-dist"
+          ]
+        },
+        {
+          "name": "TIME",
+          "does": "Sets the delay, from 1 to 1000 ms. The rings around the knob show ms, metres and feet.",
+          "match": [
+            "[data-ir-kind=\"knob\"]"
+          ]
+        },
+        {
+          "name": "TAP",
+          "does": "Push it twice. The time between the two pushes becomes the delay.",
+          "match": [
+            ".dly-tap"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        },
+        {
+          "name": "IN",
+          "does": "The red key puts the module in or out. It starts in. The lamp at its right lights while it is in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "line up a voice with a late picture",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push IN until its lamp lights.",
+            "Push ▼ on the hundreds until the digits are near the delay of the picture.",
+            "Look at the lips of a talker and listen to the .Delayed flow.",
+            "Push ▲ or ▼ on the tens and ones until lips and voice agree."
+          ],
+          "result": "The voice and the lips agree."
+        },
+        {
+          "title": "delay a loudspeaker that is nearer to the audience",
+          "steps": [
+            "Measure the distance between the front and the second loudspeaker.",
+            "Turn TIME until the distance line shows that distance.",
+            "Pick the .Delayed flow at the feed of the second loudspeaker."
+          ],
+          "result": "The sound of both loudspeakers arrives together."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "TAP does not change the delay.",
+          "cause": "The two pushes were more than 1 s apart.",
+          "remedy": "Push TAP twice within 1 s."
+        },
+        {
+          "sign": "You hear a click when you change the delay.",
+          "cause": "The module jumps to the new time at once.",
+          "remedy": "Change the delay in a pause."
+        },
+        {
+          "sign": "The delay does not go above 1000 ms.",
+          "cause": "This is the longest delay of the module.",
+          "remedy": "Use an M423, which goes to 60 s."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or IN is out.",
+          "remedy": "Pick the .Delayed flow at the listener, and push IN until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M400F",
+      "name": "Defective Module",
+      "purpose": "The M400F adds the faults of a bad signal path to a clean sound: hiss, buzz, hum, flutter and crosstalk. Use it to train ears or to test equipment that must find a fault.",
+      "works": "The Audio Tap runs the M400F as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Defective at the end; the source flow does not change. Each fault has its own key, and several faults can work together. All faults start out.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Defective, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "FAULT",
+          "does": "The amber lamp at the top lights while any fault is in.",
+          "match": [
+            "[data-ir-lamp=\"fault\"]"
+          ]
+        },
+        {
+          "name": "NOISE",
+          "does": "Adds hiss at −50 dBFS. Its red lamp lights while it works.",
+          "match": [
+            "noise"
+          ]
+        },
+        {
+          "name": "BUZZ",
+          "does": "Adds a buzz at twice the mains frequency, at −46 dBFS.",
+          "match": [
+            "buzz"
+          ]
+        },
+        {
+          "name": "HUM",
+          "does": "Adds mains hum with two harmonics, at −40 dBFS.",
+          "match": [
+            "hum"
+          ]
+        },
+        {
+          "name": "FLUTTER",
+          "does": "Makes the pitch move, as on a bad tape machine.",
+          "match": [
+            "flutter"
+          ]
+        },
+        {
+          "name": "CROSSTALK",
+          "does": "Lets each channel hear its neighbours, 30 dB lower and stronger at high tones.",
+          "match": [
+            "crosstalk"
+          ]
+        },
+        {
+          "name": "60",
+          "does": "The black key sets the mains frequency for BUZZ and HUM: in for 60 Hz, out for 50 Hz. It starts in.",
+          "match": [
+            "hz60"
+          ]
+        },
+        {
+          "name": "IN",
+          "does": "The red key puts the module in or out. It starts in. The lamp at its right lights while it is in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "train a person to know mains hum",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push IN until its lamp lights.",
+            "Set 60 for the mains of your country.",
+            "At an M470W, pick the .Defective flow at HEADPHONE and push LISTEN.",
+            "Push HUM in and out.",
+            "Push BUZZ in and out, and compare the two."
+          ],
+          "result": "The person hears the difference between hum and buzz."
+        },
+        {
+          "title": "test a module that removes noise",
+          "steps": [
+            "Push NOISE and HUM in.",
+            "At the module under test, pick the .Defective flow.",
+            "Compare its output with the .Defective flow.",
+            "Push NOISE and HUM out."
+          ],
+          "result": "You hear how much of the faults the module removes."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "CROSSTALK does nothing.",
+          "cause": "The flow has only one channel.",
+          "remedy": "Use a flow with two or more channels."
+        },
+        {
+          "sign": "A lamp of a fault stays dark while its key is in.",
+          "cause": "IN is out.",
+          "remedy": "Push IN until its lamp lights."
+        },
+        {
+          "sign": "A programme has hum or hiss, and nobody knows why.",
+          "cause": "It takes the .Defective flow.",
+          "remedy": "Pick the source flow, or push all fault keys out."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "Do not leave this module in a path to air."
+      ]
+    }
+  ]
+}
