@@ -25,19 +25,19 @@ const PANEL_WIDTH = 55.49, CENTRE = PANEL_WIDTH / 2;
 
 /** The M423K panel: digits, distance, rings, TIME, TAP, tape and IN. */
 const PANEL: Panel = {
-  w: PANEL_WIDTH, top: 196, bottom: 20,
+  width: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'html', key: 'digits', at: [CENTRE, 160], w: 52 },
-    { kind: 'html', key: 'dist', at: [CENTRE, 140], w: 52 },
+    { kind: 'html', key: 'digits', at: [CENTRE, 160], width: 52 },
+    { kind: 'html', key: 'dist', at: [CENTRE, 140], width: 52 },
     // The two outer rings (metres, feet), at the marks of the milliseconds ring, around the knob.
-    { kind: 'html', key: 'rings', at: [CENTRE, 112], w: 50 },
-    { kind: 'knob', key: 'ms', label: 'TIME', at: [CENTRE, 112], d: 18, barrel: true, min: 1, max: 1000, step: 1, log: true, unit: 'ms', ticks: 7, scale: [[1, '1'], [10, '10'], [100, '100'], [1000, '1k']] },
-    { kind: 'html', key: 'tap', at: [CENTRE, 74], w: 24 },
+    { kind: 'html', key: 'rings', at: [CENTRE, 112], width: 50 },
+    { kind: 'knob', key: 'ms', label: 'TIME', at: [CENTRE, 112], diameter: 18, barrel: true, minimum: 1, maximum: 1000, step: 1, log: true, unit: 'ms', ticks: 7, scale: [[1, '1'], [10, '10'], [100, '100'], [1000, '1k']] },
+    { kind: 'html', key: 'tap', at: [CENTRE, 74], width: 24 },
     // A piece of masking tape. IN is next to its key, a little lower (user, 2026-12-10).
-    { kind: 'html', key: 'tape', at: [CENTRE, 54], w: 44 },
-    { kind: 'push', key: 'insert', label: 'IN (lit: delayed)', at: [CENTRE, 34], d: 9, colour: 'red' },
+    { kind: 'html', key: 'tape', at: [CENTRE, 54], width: 44 },
+    { kind: 'push', key: 'insert', label: 'IN (lit: delayed)', at: [CENTRE, 34], diameter: 9, colour: 'red' },
     // IN reads from its key to the lamp on the right (user, 2026-12-23)
-    { kind: 'text', at: [CENTRE + 7.4, 34], s: 'IN', size: 2.4 },
+    { kind: 'text', at: [CENTRE + 7.4, 34], text: 'IN', size: 2.4 },
     { kind: 'led', label: 'IN', at: [CENTRE + 13.5, 34], colour: 'red', when: ['insert'] },
   ],
 };

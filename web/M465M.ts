@@ -293,10 +293,10 @@ export function wheelDrag(pointerEvent: PointerEvent): boolean {
 
 /** The M465M panel: the plate's art over the panel (an html part is placed by its centre), the masking tape below it. */
 const PANEL: Panel = {
-  w: PANEL_WIDTH, top: 196, bottom: 20,
+  width: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'html', key: 'plate', at: [CENTRE, 118], w: PANEL_WIDTH - 6 },
-    { kind: 'html', key: 'tape', at: [CENTRE, 31], w: PANEL_WIDTH - 16 },
+    { kind: 'html', key: 'plate', at: [CENTRE, 118], width: PANEL_WIDTH - 6 },
+    { kind: 'html', key: 'tape', at: [CENTRE, 31], width: PANEL_WIDTH - 16 },
   ],
 };
 

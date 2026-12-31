@@ -19,15 +19,15 @@ import type { InsertFace, Panel, PanelItem } from '../../src/modules/insert-rack
 const PANEL_WIDTH = 55.49;
 /** Makes the row of one fault: label, key, wire and lamp. Why: the five faults have the same layout. */
 const row = (key: string, label: string, rowHeight: number, what: string): PanelItem[] => [
-  { kind: 'text', at: [PANEL_WIDTH / 2, rowHeight + 8.5], s: label, size: 2.6 },
+  { kind: 'text', at: [PANEL_WIDTH / 2, rowHeight + 8.5], text: label, size: 2.6 },
   { kind: 'wire', from: [17, rowHeight], to: [40, rowHeight] },
-  { kind: 'push', key, label: `${label}: ${what}`, at: [17, rowHeight], d: 9.5, colour: 'white' },
+  { kind: 'push', key, label: `${label}: ${what}`, at: [17, rowHeight], diameter: 9.5, colour: 'white' },
   { kind: 'led', label, at: [40, rowHeight], colour: 'red', when: ['insert', key] },
 ];
 
 /** The M400F panel. */
 const PANEL: Panel = {
-  w: PANEL_WIDTH, top: 196, bottom: 20,
+  width: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
     { kind: 'led', label: 'FAULT (any defect in)', at: [PANEL_WIDTH / 2, 184], colour: 'amber', meter: 'fault', size: 5.5 },
     ...row('noise', 'NOISE', 160, 'hiss, pink, −50 dBFS'),
@@ -35,13 +35,13 @@ const PANEL: Panel = {
     ...row('hum', 'HUM', 112, 'mains hum and its 2nd and 3rd harmonics, −40 dBFS'),
     ...row('flutter', 'FLUTTER', 88, 'wow 0.6 Hz and flutter 7 Hz, about 0.25 %'),
     ...row('crosstalk', 'CROSSTALK', 64, 'each channel −30 dB of its neighbours, rising with frequency'),
-    { kind: 'push', key: 'hz60', label: '60 Hz mains (out: 50 Hz)', at: [17, 42], d: 7, colour: 'black' },
-    { kind: 'text', at: [17, 35], s: '60', size: 2.4 },
+    { kind: 'push', key: 'hz60', label: '60 Hz mains (out: 50 Hz)', at: [17, 42], diameter: 7, colour: 'black' },
+    { kind: 'text', at: [17, 35], text: '60', size: 2.4 },
     // IN is next to its key, a little lower (user, 2026-12-10). A piece of masking tape at the bottom.
-    { kind: 'html', key: 'tape', at: [PANEL_WIDTH / 2, 25], w: 44 },
-    { kind: 'push', key: 'insert', label: 'IN', at: [40, 42], d: 9, colour: 'red' },
+    { kind: 'html', key: 'tape', at: [PANEL_WIDTH / 2, 25], width: 44 },
+    { kind: 'push', key: 'insert', label: 'IN', at: [40, 42], diameter: 9, colour: 'red' },
     // IN reads from its key to the lamp on the right (user, 2026-12-23)
-    { kind: 'text', at: [47, 42], s: 'IN', size: 2.4 },
+    { kind: 'text', at: [47, 42], text: 'IN', size: 2.4 },
     { kind: 'led', label: 'IN', at: [51.5, 42], colour: 'red', when: ['insert'] },
   ],
 };

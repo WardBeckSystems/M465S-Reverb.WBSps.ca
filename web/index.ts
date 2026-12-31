@@ -36,7 +36,7 @@ export const taped = (face: InsertFace): InsertFace => ({
   ...face,
   html: (settings) => {
     const parts = face.html?.(settings) ?? {};
-    for (const item of face.panel?.items ?? []) if (item.kind === 'html' && item.key.startsWith('tape')) parts[item.key] = maskingTape(tapes, `${face.id}.${item.key}`, '', { cls: parts.plate ? 'fx-tape pm-tape' : 'fx-tape' }); // a plate's tape: five lines
+    for (const item of face.panel?.items ?? []) if (item.kind === 'html' && item.key.startsWith('tape')) parts[item.key] = maskingTape(tapes, `${face.id}.${item.key}`, '', { className: parts.plate ? 'fx-tape pm-tape' : 'fx-tape' }); // a plate's tape: five lines
     return parts;
   },
 });

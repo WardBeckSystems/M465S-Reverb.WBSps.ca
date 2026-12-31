@@ -31,16 +31,16 @@ const DECAY_SCALE: [number, string][] = [[2, '2'], [2.5, '2,5'], [3, '3'], [3.5,
 const METER_SIZE = 42;
 /** Makes one side: its meter, its tape, its DECAY knob and its legends. Why: LEFT and RIGHT have the same layout. */
 const decay = (key: string, label: string, knobHeight: number, side: string, cap: Cap, meter: string): PanelItem[] => [
-  { kind: 'vu', at: [CENTRE, knobHeight + 40], w: METER_SIZE, h: METER_SIZE, meter, square: true },
-  { kind: 'html', key: `tape_${side.toLowerCase()}`, at: [CENTRE, knobHeight + 40 - METER_SIZE / 2 + 4], w: 40 },
-  { kind: 'knob', key, label: `DECAY ${label}`, at: [CENTRE, knobHeight], d: 20, barrel: true, min: 2, max: 4.5, step: 0.1, unit: 's', ticks: 6, scale: DECAY_SCALE, cap },
-  { kind: 'text', at: [CENTRE - 20, knobHeight - 15], s: 'sec', size: 2.6 },
-  { kind: 'text', at: [CENTRE + 20, knobHeight - 15], s: side, size: 3.4 },
+  { kind: 'vu', at: [CENTRE, knobHeight + 40], width: METER_SIZE, height: METER_SIZE, meter, square: true },
+  { kind: 'html', key: `tape_${side.toLowerCase()}`, at: [CENTRE, knobHeight + 40 - METER_SIZE / 2 + 4], width: 40 },
+  { kind: 'knob', key, label: `DECAY ${label}`, at: [CENTRE, knobHeight], diameter: 20, barrel: true, minimum: 2, maximum: 4.5, step: 0.1, unit: 's', ticks: 6, scale: DECAY_SCALE, cap },
+  { kind: 'text', at: [CENTRE - 20, knobHeight - 15], text: 'sec', size: 2.6 },
+  { kind: 'text', at: [CENTRE + 20, knobHeight - 15], text: side, size: 3.4 },
 ];
 
 /** The M465S panel. */
 const PANEL: Panel = {
-  w: PANEL_WIDTH, top: 196, bottom: 20,
+  width: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
     ...decay('decay_l', 'LEFT', 132, 'L', 'red', 'ret_l'),
     ...decay('decay_r', 'RIGHT', 48, 'R', 'green', 'ret_r'),
