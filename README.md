@@ -393,51 +393,7 @@ Hold the model number M465S for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-**M465S Stereo Spring Reverb**
-
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. PUSH the screw again to close it.
-4. TURN the red L knob: decay in sec.
-5. TURN the green R knob: decay in sec.
-6. WATCH the two meters show the reverb.
-
-**M465P Plate Reverb**
-
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. PUSH the screw again to close it.
-4. PUSH IN until it lights.
-5. PUSH LONG or SHORT to set the tail.
-6. TURN MIX towards WET for more reverb.
-7. LISTEN to the .Reverbed flow at an M470W.
-
-**M465M Mono Plate Reverb and M465T Stereo Plate Reverb**
-
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. TURN the handwheel: 4 s to 1 s.
-4. WATCH the time under the pointer.
-
-**M423K Delay**
-
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. PUSH the screw again to close it.
-4. PUSH IN until it lights.
-5. PUSH ▲ or ▼ to set each digit.
-6. PUSH TAP two times, in tempo.
-7. LISTEN to the .Delayed flow at an M470W.
-
-**M400F Defective Module**
-
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. PUSH the screw again to close it.
-4. PUSH IN until it lights.
-5. PUSH NOISE, BUZZ, HUM, FLUTTER or CROSSTALK.
-6. PUSH 60 out for 50 Hz mains.
-7. WATCH the amber lamp: a fault is in.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 ## Controls
